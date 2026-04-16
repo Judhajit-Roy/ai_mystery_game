@@ -1,0 +1,34 @@
+# Case Output Template
+---
+# This template outlines the structure of the player-facing case output.
+case_id: "CASE-XXXX"
+opening:
+  type: null
+  description: null
+characters:
+  - name: null
+    role: null
+    description: null
+locations:
+  - id: L-01
+    name: null
+    description: null
+    clues_present: []
+leads:
+  # Player starts with a small set of leads to follow
+  - description: null
+    next_step: null
+clues:
+  - id: C-01
+    summary: null
+    obtained_via: null
+    type: null
+journal:
+  # Updates summarizing major discoveries for the player
+  - time: null
+    entry: null
+resolution:
+  summary: null
+  culprit: null
+  motive: null
+  method: null

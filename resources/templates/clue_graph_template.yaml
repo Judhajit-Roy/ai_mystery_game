@@ -1,0 +1,52 @@
+# Clue Graph Template
+---
+# Represents the logical structure of clues and their connections to conclusions.
+# Nodes define conclusions players must reach. Each node must have at least three
+# incoming clues to satisfy the three-clue rule. Edges represent implications
+# between intermediate conclusions. This graph is internal and not shown to players.
+
+nodes:
+  - id: N-01
+    description: "Establish that the death was murder (not natural)"
+    type: primary
+    clues:
+      - id: C-01
+      - id: C-02
+      - id: C-03
+    parent_ids: []
+  - id: N-02
+    description: "Identify the method family"
+    type: primary
+    clues:
+      - id: C-04
+      - id: C-05
+      - id: C-06
+    parent_ids: []
+  - id: N-03
+    description: "Determine the delivery vector"
+    type: secondary
+    clues:
+      - id: C-07
+      - id: C-08
+      - id: C-09
+    parent_ids: ["N-02"]
+edges:
+  - from: N-02
+    to: N-03
+clues:
+  - id: C-01
+    type: forensic
+    summary: "Poison detected in victim’s blood."
+    source: "Autopsy report"
+    supports: ["N-01"]
+  - id: C-02
+    type: testimonial
+    summary: "Witness heard a struggle."
+    source: "Interview with neighbor"
+    supports: ["N-01"]
+  - id: C-03
+    type: physical
+    summary: "Broken glass near body indicates foul play."
+    source: "Crime scene"
+    supports: ["N-01"]
+  # Additional clues follow same structure

@@ -1,0 +1,94 @@
+---
+# Machine‑readable list of setting categories and example subcategories.
+# Each entry includes an ID, name, subcategories, and tags indicating
+# compatible methods, common motives, and cultural notes.  See
+# `modules/21-settings.md` for details.
+
+settings:
+  - id: institutional
+    name: Institutional
+    subcategories:
+      - id: hospital
+        name: Hospital/Clinic
+        tags: [medical, controlled-substances, confidential]
+      - id: university
+        name: University/School
+        tags: [academic, rivalry, funding]
+      - id: research-facility
+        name: Research Facility
+        tags: [high-tech, restricted, classified]
+      - id: government-building
+        name: Government Building
+        tags: [bureaucratic, public-service, regulated]
+  - id: industrial
+    name: Industrial
+    subcategories:
+      - id: factory
+        name: Factory/Plant
+        tags: [machinery, hazardous, labour]
+      - id: mine
+        name: Mine/Quarry
+        tags: [underground, explosives, isolation]
+      - id: shipyard
+        name: Ship/Shipyard
+        tags: [maritime, cargo, navigation]
+  - id: residential
+    name: Residential
+    subcategories:
+      - id: manor
+        name: Manor/Estate
+        tags: [wealth, heritage, staff]
+      - id: apartment
+        name: Apartment Building
+        tags: [urban, community, shared]
+      - id: hotel
+        name: Hotel/Resort
+        tags: [hospitality, transient, service]
+  - id: cultural
+    name: Cultural
+    subcategories:
+      - id: theatre
+        name: Theatre/Opera
+        tags: [performance, backstage, rigging]
+      - id: museum
+        name: Museum/Gallery
+        tags: [historical, security, artefacts]
+      - id: festival
+        name: Festival/Fair
+        tags: [crowds, temporal, celebration]
+  - id: remote
+    name: Remote
+    subcategories:
+      - id: island
+        name: Island/Resort
+        tags: [isolated, tropical, storm-prone]
+      - id: research-station
+        name: Research Station
+        tags: [extreme, isolated, scientific]
+      - id: rural
+        name: Rural Community
+        tags: [countryside, agricultural, tradition]
+  - id: mobile
+    name: Mobile
+    subcategories:
+      - id: train
+        name: Train
+        tags: [moving, confined, schedule]
+      - id: plane
+        name: Plane
+        tags: [airborne, pressurised, security]
+      - id: cruise
+        name: Cruise Ship/Yacht
+        tags: [luxury, self-contained, social]
+  - id: natural
+    name: Natural
+    subcategories:
+      - id: forest
+        name: Forest/Wilderness
+        tags: [wildlife, unpredictable, survival]
+      - id: desert
+        name: Desert
+        tags: [arid, extreme, scarcity]
+      - id: mountain
+        name: Mountain/Hill
+        tags: [elevation, weather, treacherous]

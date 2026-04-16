@@ -1,0 +1,74 @@
+---
+# Motives taxonomy for murder mystery generation
+version: 1
+motives:
+  - id: M-01
+    name: Profit
+    description: Financial gain, inheritance, preventing loss, blackmail avoidance.
+    emotional_drivers: [greed, fear]
+    examples:
+      - Secure a large inheritance by killing the person standing in the way.
+      - Eliminate a business partner to gain sole control of a lucrative venture.
+  - id: M-02
+    name: Passion
+    description: Crimes of intense emotion, often tied to jealousy, betrayal, or romantic obsession.
+    emotional_drivers: [jealousy, rage, shame, fear]
+    examples:
+      - Kill a lover or rival in a moment of heated betrayal.
+      - Commit murder when spurned by a partner and humiliated in public.
+  - id: M-03
+    name: Power
+    description: Desire to gain or maintain control over people, organizations, or secrets.
+    emotional_drivers: [ambition, envy, pride]
+    examples:
+      - Eliminate a superior to take over a coveted position.
+      - Remove a whistleblower to suppress damaging information.
+  - id: M-04
+    name: Protection
+    description: Acting to defend oneself or someone else from perceived harm or exposure.
+    emotional_drivers: [fear, loyalty, shame]
+    examples:
+      - Kill to prevent a family secret from being revealed.
+      - Murder a blackmailer to protect a partner’s reputation.
+  - id: M-05
+    name: Revenge
+    description: Retaliation for a perceived wrong, injustice, or humiliation.
+    emotional_drivers: [rage, grief, envy]
+    examples:
+      - Murder an abuser years after the initial trauma.
+      - Seek vengeance on a colleague who sabotaged a career.
+  - id: M-06
+    name: PeerPressure
+    description: Committing murder due to social pressure, group loyalty, or fear of ostracism.
+    emotional_drivers: [fear, loyalty, peer_validation]
+    examples:
+      - Kill a whistleblower because a criminal organization demands it.
+      - Follow orders from a cult leader to stay in good standing.
+  - id: M-07
+    name: Fear
+    description: Driven by anxiety about exposure, financial ruin, imprisonment, or personal threat.
+    emotional_drivers: [fear, panic, anxiety]
+    examples:
+      - Kill a witness to avoid being arrested.
+      - Murder a controlling partner out of fear they will never let you leave.
+  - id: M-08
+    name: Ideology
+    description: Motivated by belief systems—political, religious, or philosophical.
+    emotional_drivers: [zeal, conviction, pride]
+    examples:
+      - Murder a researcher whose discovery threatens one’s worldview.
+      - Kill a political figure to advance a radical agenda.
+  - id: M-09
+    name: MentalInstability
+    description: Crimes fueled by delusions, compulsions, addiction, or severe psychological disorders.
+    emotional_drivers: [compulsion, paranoia, dissociation]
+    examples:
+      - Kill due to a belief that the victim is an impostor.
+      - Commit murder during a psychotic break or under influence of hallucinations.
+  - id: M-10
+    name: Mistake
+    description: Unintended murder arising from misidentification, misdirected anger, or accidents.
+    emotional_drivers: [panic, confusion, regret]
+    examples:
+      - Poison the wrong glass during an attempt to kill another target.
+      - Accidentally cause a death while intending only to scare or injure someone.

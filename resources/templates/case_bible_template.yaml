@@ -1,0 +1,80 @@
+# Case Bible Template
+---
+# This template outlines the structure for a case bible. The generator should fill in these
+# fields when creating a new mystery. Fields marked as lists can contain multiple entries.
+case_id: "CASE-XXXX"
+seed_signature:
+  setting_category: null
+  setting_id: null
+  mystery_type: null
+  story_archetype: null
+  opening_type: null
+  method_family: null
+  delivery_vector: null
+  motive_family: null
+  victim_archetype: null
+  culprit_surface_role: null
+  primary_red_herring_role: null
+  disruption_type: null
+  resolution_type: null
+setting:
+  id: null
+  name: null
+  category: null
+  description: null
+  room_graph: []
+victim:
+  name: null
+  archetype: null
+  public_mask: null
+  private_pressure: []
+  secrets: []
+  recent_actions: []
+motive:
+  surface: null
+  deep: null
+  emotional_drivers: []
+  evidence_trail: []
+method:
+  family: null
+  delivery_vector: null
+  false_appearance: null
+  forensic_signature: []
+  required_knowledge: []
+  collateral_implication: []
+timeline:
+  # Chronological list of significant actions (preparation, murder, staging, aftermath)
+  - time: null
+    actor: null
+    action: null
+    notes: null
+alibis:
+  # Each alibi entry associates an NPC with their claimed whereabouts and reliability
+  - npc: null
+    window: null
+    type: null
+    statement: null
+suspects:
+  # List of suspects and their functions
+  - name: null
+    functions: []
+    relationships: []
+    secrets: []
+    alibi_status: null
+    motive: null
+clue_graph:
+  # Graph mapping clues to required conclusion nodes
+  nodes: []
+  edges: []
+midcase_disruptions:
+  # Significant events that occur during investigation
+  - type: null
+    description: null
+resolution:
+  type: null
+  summary: null
+  proofs_required: []
+validation:
+  solvable: null
+  fairness: null
+  unique_solution: null

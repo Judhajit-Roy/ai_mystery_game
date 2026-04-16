@@ -1,0 +1,111 @@
+---
+# Machine‑readable list of method families.  Each entry specifies an ID,
+# human‑readable name, summary, and tags used for compatibility checks.
+# Update this file when adding new method families.  Refer to
+# `modules/03-methods.md` for detailed descriptions.
+
+methods:
+  - id: sharp-force
+    name: Sharp Force
+    summary: Bladed or pointed weapons causing penetrating trauma.
+    tags: [violent, obvious, close-contact]
+  - id: blunt-force
+    name: Blunt Force
+    summary: Impact from blunt objects or falls resulting in contusions.
+    tags: [violent, accidental, close-contact]
+  - id: poison-ingested
+    name: Poison (Ingested)
+    summary: Toxic substances consumed via food, drink, or medication.
+    tags: [concealed, delayed, requires-access]
+  - id: poison-contact
+    name: Poison (Contact)
+    summary: Absorbed through skin via objects, clothing, or instruments.
+    tags: [concealed, delayed, requires-knowledge]
+  - id: poison-inhaled
+    name: Poison (Inhaled)
+    summary: Gases or aerosols delivered via vents, smoke, or sprays.
+    tags: [area-effect, requires-system-access]
+  - id: poison-injected
+    name: Poison (Injected)
+    summary: Syringes, darts, or rigged devices introducing toxins.
+    tags: [requires-proximity, medical]
+  - id: mechanical-sabotage
+    name: Mechanical Sabotage
+    summary: Tampering with machinery, vehicles, or equipment.
+    tags: [remote, timed, technical]
+  - id: structural-failure
+    name: Structural Failure
+    summary: Weakening or collapsing structural elements like stairs or railings.
+    tags: [accidental-appearance, requires-tools]
+  - id: medical-tampering
+    name: Medical Tampering
+    summary: Altering treatments, dosages, or medical device settings.
+    tags: [concealed, clinical, requires-access]
+  - id: allergen-trigger
+    name: Allergen Trigger
+    summary: Exposure to known severe allergens via food or environment.
+    tags: [concealed, accidental-appearance]
+  - id: cumulative-exposure
+    name: Cumulative Exposure
+    summary: Repeated small doses of toxin or stressor leading to death.
+    tags: [delayed, requires-access]
+  - id: delayed-chemical
+    name: Delayed Chemical Effect
+    summary: Chemicals that metabolise into lethal compounds after a delay.
+    tags: [impossible, requires-expertise]
+  - id: perishable-weapon
+    name: Perishable Weapon
+    summary: Ice or biodegradable weapons that vanish after use.
+    tags: [concealed, disappearing-evidence]
+  - id: weaponised-routine
+    name: Weaponised Routine
+    summary: Tampering with objects used habitually by the victim.
+    tags: [delayed, knowledge-of-habit]
+  - id: innocent-intermediary
+    name: Innocent Intermediary
+    summary: Unwitting third party delivers the fatal agent.
+    tags: [misdirection, moral-dilemma]
+  - id: information-weapon
+    name: Information as Weapon
+    summary: False instructions cause the victim to harm themselves.
+    tags: [psychological, trust-based]
+  - id: psychological-coercion
+    name: Psychological Coercion
+    summary: Manipulating the victim into suicide or dangerous behaviour.
+    tags: [psychological, delayed]
+  - id: social-isolation
+    name: Social Isolation Accident
+    summary: Stranding the victim where help cannot reach and engineering a failure.
+    tags: [environmental, timed]
+  - id: biological-vector
+    name: Biological Vector
+    summary: Using animals or plants to deliver toxins or attacks.
+    tags: [natural, requires-expertise]
+  - id: fire-smoke
+    name: Fire/Smoke Manipulation
+    summary: Arson or smoke causing asphyxiation or burns.
+    tags: [violent, accidental-appearance]
+  - id: electrical-manipulation
+    name: Electrical Manipulation
+    summary: Exposed wires, overloaded circuits, or electrocution traps.
+    tags: [technical, hazardous]
+  - id: pressure-decompression
+    name: Pressure/Decompression
+    summary: Rapid pressure changes causing injury or death.
+    tags: [environmental, specialised]
+  - id: disguise-time-of-death
+    name: Disguise of Time of Death
+    summary: Altering body temperature or decomposition to mislead investigators.
+    tags: [misdirection, requires-equipment]
+  - id: postmortem-staging
+    name: Postmortem Staging
+    summary: Killing the victim earlier and staging the body later.
+    tags: [misdirection, logistical]
+  - id: identity-based
+    name: Identity‑Based Method
+    summary: Method depends on mistaken identity or body swap.
+    tags: [identity, misdirection]
+  - id: environmental-deprivation
+    name: Environmental Deprivation
+    summary: Exposing victim to extreme conditions (cold, heat, oxygen deprivation).
+    tags: [environmental, gradual]

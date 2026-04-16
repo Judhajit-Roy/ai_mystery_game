@@ -1,0 +1,18 @@
+---
+# Example of a seed signature used to enforce procedural diversity. Each field captures a
+# high-level axis of a generated mystery. Reuse of identical signatures or overlapping
+# combinations should be limited across batches to prevent repetition.
+seed_signature:
+  setting_category: industrial
+  setting_id: S-27
+  mystery_type: howdunit
+  story_archetype: techno-thriller
+  opening_type: discover-body-exploring
+  method_family: mechanical-sabotage
+  delivery_vector: triggered-by-victim
+  motive_family: protection
+  victim_archetype: gatekeeper
+  culprit_surface_role: helper
+  primary_red_herring_role: obvious-beneficiary
+  disruption_type: evidence-theft
+  resolution_type: reconstruction

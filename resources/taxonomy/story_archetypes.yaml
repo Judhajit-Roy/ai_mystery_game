@@ -1,0 +1,92 @@
+---
+# Machine‑readable list of story archetypes.  Each entry specifies an ID,
+# human‑readable name, summary, and obligations summarised from
+# `modules/17-story-archetypes.md`.  Tools can use this file to select
+# archetypes and their constraints.
+
+story_archetypes:
+  - id: noir
+    name: Noir
+    summary: Cynical urban stories with moral ambiguity and shifting allegiances.
+    obligations:
+      - femme_fatale
+      - corrupt_authority
+      - bar_clues
+      - betrayal
+  - id: gothic
+    name: Gothic
+    summary: Atmospheric tales in decaying mansions with family secrets and madness.
+    obligations:
+      - labyrinthine_setting
+      - historical_documents
+      - emotional_outbursts
+  - id: legal
+    name: Legal/Courtroom
+    summary: Procedural cases argued before judges and juries.
+    obligations:
+      - attorney_npcs
+      - cross_examination
+      - legal_documents
+  - id: academic
+    name: Academic
+    summary: Rivalries and fraud in universities and research labs.
+    obligations:
+      - professors_and_students
+      - research_data_clues
+      - lab_equipment_methods
+  - id: cozy
+    name: Cozy/Amateur Sleuth
+    summary: Small community mysteries solved by nonprofessionals.
+    obligations:
+      - village_setting
+      - eccentric_locals
+      - harmony_restoration
+  - id: conspiracy
+    name: Conspiracy/Institutional
+    summary: Hidden networks and systemic cover‑ups.
+    obligations:
+      - insiders_and_whistleblowers
+      - encrypted_documents
+      - paranoia_dialogue
+  - id: techno-thriller
+    name: Techno‑Thriller
+    summary: High‑stakes cases involving advanced technology and corporate espionage.
+    obligations:
+      - engineers_and_hackers
+      - device_logs
+      - chase_or_trap_resolution
+  - id: performance
+    name: Performance
+    summary: Mysteries set around theatres, film sets, or concerts.
+    obligations:
+      - performers_and_stagehands
+      - prop_methods
+      - onstage_resolution
+  - id: expedition
+    name: Expedition/Survival
+    summary: Isolation and environmental hazards on expeditions or in remote stations.
+    obligations:
+      - survival_resources
+      - environmental_methods
+      - rescue_or_escape
+  - id: familial
+    name: Familial
+    summary: Domestic dramas with inheritance battles and generational secrets.
+    obligations:
+      - family_tree_documents
+      - hidden_wills
+      - emotional_confrontation
+  - id: institutional
+    name: Institutional/Corporate
+    summary: Workplace politics, harassment cover‑ups, and bureaucratic intrigue.
+    obligations:
+      - hr_reports
+      - financial_clues
+      - hierarchical_conflict
+  - id: body-double
+    name: Body Double/Identity Swap
+    summary: Stories involving impersonations and mistaken identity.
+    obligations:
+      - duplicate_outfits
+      - identity_clues
+      - timeline_validator
