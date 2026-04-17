@@ -1,0 +1,18 @@
+constraint_bundle:
+  case_id: glasshouse-gala
+  locked:
+    setting: historic botanical conservatory
+    story_archetype: institutional
+    mystery_type: whodunit
+    opening: social arrival
+    victim_archetype: fraud architect
+    method_family: electrical manipulation
+    delivery_vector: infrastructure tampering
+    deep_motive: fear
+    culprit_id: suspect-01
+  adjustable:
+    suspect_count: 3
+    room_count: 4
+    disruption_budget: 1
+    puzzle_budget: 0
+  notes: Keep the case compact and room-driven.

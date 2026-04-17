@@ -1,0 +1,27 @@
+reveal_ledger:
+  case_id: glasshouse-gala
+  reveals:
+    - id: reveal-01
+      title: The death was staged
+      type: reversal
+      trigger:
+        source_type: clue
+        source_id: clue-01
+      facts_exposed:
+        - The console damage was engineered.
+      leads_created: [lead-02]
+      leads_closed: []
+      suspicion_effects: [shift-away-from-accident]
+      notes: First major structural correction.
+    - id: reveal-02
+      title: Elias planned to frame Mira
+      type: recontextualization
+      trigger:
+        source_type: clue
+        source_id: clue-02
+      facts_exposed:
+        - Mira had a deeper panic motive than career vanity alone.
+      leads_created: []
+      leads_closed: [lead-02]
+      suspicion_effects: [raise-mira]
+      notes: Enables final confrontation.

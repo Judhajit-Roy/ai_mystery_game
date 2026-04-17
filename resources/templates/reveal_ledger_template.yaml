@@ -1,0 +1,15 @@
+reveal_ledger:
+  case_id: ""
+  reveals:
+    - id: ""
+      title: ""
+      type: confirmation
+      trigger:
+        source_type: scene
+        source_id: ""
+      facts_exposed:
+        - ""
+      leads_created: []
+      leads_closed: []
+      suspicion_effects: []
+      notes: ""

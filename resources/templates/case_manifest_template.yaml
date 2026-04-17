@@ -1,0 +1,25 @@
+case_manifest:
+  case_id: ""
+  title: ""
+  status: initializing
+  locked_constraints_file: constraint-bundle.yaml
+  seed_input_file: seed-input.yaml
+  files:
+    case_bible: pending
+    victim_dossier: pending
+    suspect_dossiers: pending
+    room_files: pending
+    room_graph: pending
+    clue_graph: pending
+    interrogation_sheets: pending
+    scene_files: pending
+    progression_ledgers: pending
+    accusation_file: pending
+    output_bundle: pending
+  validation:
+    truth_coherence: pending
+    room_topology: pending
+    clue_fairness: pending
+    interrogation_fairness: pending
+    scene_progression: pending
+    final_case: pending

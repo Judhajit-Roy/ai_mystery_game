@@ -1,0 +1,21 @@
+lead_ledger:
+  case_id: glasshouse-gala
+  leads:
+    - id: lead-01
+      title: Find how the accident was staged
+      state: active
+      source_type: scene
+      source_id: scene-01
+      points_to: [room-02, room-04]
+      prerequisites: []
+      closes_when: [reveal-01]
+      notes: Origin lead after body discovery.
+    - id: lead-02
+      title: Learn why Elias feared the audit
+      state: active
+      source_type: room
+      source_id: room-03
+      points_to: [interview-01]
+      prerequisites: []
+      closes_when: [reveal-02]
+      notes: Ties motive to the study evidence.

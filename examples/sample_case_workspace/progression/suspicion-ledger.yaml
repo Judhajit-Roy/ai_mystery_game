@@ -1,0 +1,21 @@
+suspicion_ledger:
+  case_id: glasshouse-gala
+  suspects:
+    - suspect_id: suspect-01
+      starting_heat: 1
+      current_heat: 3
+      pressure_sources: [clue-02, clue-03]
+      exculpating_sources: []
+      notes: Heat rises as the institutional motive sharpens.
+    - suspect_id: suspect-02
+      starting_heat: 2
+      current_heat: 1
+      pressure_sources: [public-benefit]
+      exculpating_sources: [clue-03]
+      notes: Looks good on paper, then loses access credibility.
+    - suspect_id: suspect-03
+      starting_heat: 1
+      current_heat: 1
+      pressure_sources: [false-alibi]
+      exculpating_sources: [console-fragment]
+      notes: Keeps tension alive without becoming the true culprit.

@@ -1,0 +1,9 @@
+suspicion_ledger:
+  case_id: ""
+  suspects:
+    - suspect_id: ""
+      starting_heat: 0
+      current_heat: 0
+      pressure_sources: []
+      exculpating_sources: []
+      notes: ""

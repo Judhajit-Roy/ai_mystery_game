@@ -1,0 +1,40 @@
+room_graph:
+  case_id: glasshouse-gala
+  rooms:
+    - id: room-01
+      name: Grand Foyer
+      access_state: public
+      tags: [anchor, social]
+    - id: room-02
+      name: Palm Conservatory
+      access_state: limited
+      tags: [body-site, humid]
+    - id: room-03
+      name: Director Study
+      access_state: restricted
+      tags: [records, private]
+    - id: room-04
+      name: Service Corridor
+      access_state: staff-only
+      tags: [maintenance, access]
+  connections:
+    - from: room-01
+      to: room-02
+      path_type: archway
+      condition: open
+      notes: main guest route
+    - from: room-01
+      to: room-03
+      path_type: door
+      condition: staff-escort
+      notes: normally watched during events
+    - from: room-02
+      to: room-04
+      path_type: service-door
+      condition: staff-key
+      notes: hidden behind tropical display
+    - from: room-04
+      to: room-03
+      path_type: corridor
+      condition: open
+      notes: private movement route

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interrogation Sheet",
+  "type": "object",
+  "required": ["suspect_id", "initial_stance", "topics"],
+  "properties": {
+    "suspect_id": { "type": "string" },
+    "initial_stance": { "type": "string" },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic_id", "visible_prompt", "truth_target", "baseline_state"]
+      }
+    }
+  }
+}

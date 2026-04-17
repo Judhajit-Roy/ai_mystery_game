@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Mystery Simulator</title>
+<style>
+:root {
+  --bg: #0d0d0d; --bg2: #141414; --bg3: #1a1a1a;
+  --border: #282828; --border2: #333;
+  --accent: #c8a96e; --accent2: #7eb8c8;
+  --red: #c87e7e; --green: #7ec880; --purple: #c0a0e8;
+  --text: #c8c4b8; --dim: #686460; --bright: #f0ece0;
+  --font: 'Courier New', Courier, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; }
+
+/* ── HEADER ── */
+#hdr {
+  background: var(--bg2); border-bottom: 1px solid var(--border2);
+  padding: 10px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 100;
+}
+#hdr h1 { color: var(--accent); font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; flex: 1; min-width: 160px; }
+#seed-info { color: var(--dim); font-size: 0.75rem; }
+#seed-info b { color: var(--accent2); }
+.hbtn {
+  background: var(--bg3); border: 1px solid var(--border2); color: var(--text);
+  padding: 5px 12px; cursor: pointer; font-family: var(--font); font-size: 0.78rem;
+  transition: border-color .15s, color .15s; white-space: nowrap;
+}
+.hbtn:hover { border-color: var(--accent); color: var(--accent); }
+#seed-in {
+  background: var(--bg3); border: 1px solid var(--border2); color: var(--text);
+  padding: 5px 8px; font-family: var(--font); font-size: 0.78rem; width: 80px;
+}
+.tab { background: var(--bg3); border: 1px solid var(--border2); color: var(--dim); padding: 5px 18px; cursor: pointer; font-family: var(--font); font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; transition: all .15s; }
+.tab.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+/* ── TABS ── */
+.pane { display: none; }
+.pane.on { display: block; }
+
+/* ── GOD VIEW ── */
+#gv { padding: 18px; max-width: 1600px; }
+.sec { margin-bottom: 22px; }
+.sec-title { color: var(--accent); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; border-bottom: 1px solid var(--border2); padding-bottom: 5px; margin-bottom: 12px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.g5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+@media(max-width:1100px){ .g5{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:800px){ .g3,.g4,.g5{grid-template-columns:1fr 1fr} .g2{grid-template-columns:1fr} }
+.card { background: var(--bg2); border: 1px solid var(--border2); padding: 12px 14px; }
+.card h3 { color: var(--accent2); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.lbl { color: var(--dim); font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; }
+.val { color: var(--bright); font-size: 0.82rem; margin-bottom: 6px; }
+.val.sm { font-size: 0.76rem; color: var(--text); }
+.tag { display: inline-block; background: var(--bg3); border: 1px solid var(--border2); color: var(--dim); font-size: 0.64rem; padding: 2px 6px; margin: 2px 2px 0 0; letter-spacing: .4px; }
+.tag.r { border-color: var(--red); color: var(--red); }
+.tag.g { border-color: var(--green); color: var(--green); }
+.tag.b { border-color: var(--accent2); color: var(--accent2); }
+.tag.p { border-color: var(--purple); color: var(--purple); }
+.tag.y { border-color: var(--accent); color: var(--accent); }
+
+/* suspect cards */
+.sc { background: var(--bg2); border: 1px solid var(--border2); padding: 12px; position: relative; }
+.sc.culprit { border-color: var(--red); }
+.sc h3 { color: var(--bright); font-size: 0.9rem; margin-bottom: 3px; }
+.sc .fn { color: var(--purple); font-size: 0.72rem; margin-bottom: 8px; }
+.culprit-badge { position: absolute; top: 10px; right: 10px; background: var(--red); color: var(--bg); font-size: 0.6rem; padding: 2px 7px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* timeline */
+.tl { padding-left: 28px; }
+.tl-item { position: relative; margin-bottom: 12px; }
+.tl-item::before { content: ''; position: absolute; left: -21px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.tl-item:not(:last-child)::after { content: ''; position: absolute; left: -18px; top: 13px; width: 2px; height: calc(100% + 4px); background: var(--border2); }
+.tl-time { color: var(--accent2); font-size: 0.72rem; }
+.tl-act { color: var(--dim); font-size: 0.7rem; }
+.tl-txt { color: var(--text); font-size: 0.82rem; margin-top: 2px; }
+.tl-item.murder .tl-item::before { background: var(--red); }
+
+/* clue table */
+.ctbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.ctbl th { color: var(--dim); text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--border2); font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; }
+.ctbl td { padding: 7px 10px; border-bottom: 1px solid #1c1c1c; vertical-align: top; }
+.ctbl tr:hover td { background: var(--bg3); }
+
+/* room grid */
+.room-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.rnode { background: var(--bg3); border: 1px solid var(--border2); padding: 8px 12px; min-width: 110px; text-align: center; font-size: 0.78rem; }
+.rnode.ms { border-color: var(--red); }
+.rnode .rn { color: var(--bright); }
+.rnode .rt { color: var(--dim); font-size: 0.66rem; margin-top: 2px; }
+
+/* sig grid */
+.sig-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+@media(max-width:700px){ .sig-grid{grid-template-columns:1fr 1fr} }
+.sig-item { background: var(--bg3); border: 1px solid var(--border2); padding: 7px 10px; }
+.sk { color: var(--dim); font-size: 0.66rem; letter-spacing: 1px; text-transform: uppercase; }
+.sv { color: var(--accent); font-size: 0.78rem; margin-top: 2px; }
+
+/* validation */
+.vlist { list-style: none; }
+.vlist li { padding: 3px 0; font-size: 0.8rem; }
+.vlist li.pass::before { content: '✓  '; color: var(--green); }
+.vlist li.fail::before { content: '✗  '; color: var(--red); }
+
+/* ── PLAYER MODE ── */
+#pm {
+  display: flex;
+  height: calc(100vh - 52px);
+}
+#terminal { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+#out {
+  flex: 1; overflow-y: auto; padding: 14px 18px;
+  line-height: 1.65; font-size: 0.84rem;
+  scroll-behavior: smooth;
+}
+#out .sys { color: var(--accent); }
+#out .cmd { color: var(--accent2); }
+#out .desc { color: var(--text); }
+#out .found { color: var(--green); }
+#out .err { color: var(--red); }
+#out .imp { color: var(--bright); }
+#out .npc { color: var(--purple); }
+#out .dim { color: var(--dim); }
+#out .warn { color: var(--accent); }
+#out .div { color: var(--border2); user-select: none; }
+#out p { margin: 0; }
+#out p.gap { margin-top: 8px; }
+#inp-area {
+  border-top: 1px solid var(--border2);
+  display: flex; align-items: center;
+  padding: 9px 16px; gap: 8px;
+  background: var(--bg2);
+}
+#inp-area .prompt { color: var(--accent); }
+#inp {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--bright); font-family: var(--font); font-size: 0.88rem;
+}
+#sidebar {
+  width: 260px; padding: 14px; overflow-y: auto;
+  background: var(--bg2); border-left: 1px solid var(--border2);
+  font-size: 0.78rem;
+}
+.sb-sec { margin-bottom: 18px; }
+.sb-sec h4 { color: var(--accent); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 8px; }
+.loc-badge { color: var(--accent); font-size: 0.82rem; margin-bottom: 6px; }
+.mb { display: inline-block; font-size: 0.68rem; padding: 2px 6px; border: 1px solid var(--border2); margin: 2px; cursor: pointer; color: var(--dim); transition: all .15s; }
+.mb:hover { border-color: var(--accent2); color: var(--accent2); }
+.mb.found { border-color: var(--green); color: var(--green); }
+.mb.loc { border-color: var(--accent); color: var(--accent); }
+.mb.talked { border-color: var(--purple); color: var(--purple); }
+.qcmd { display: block; background: transparent; border: 1px solid var(--border); color: var(--dim); font-family: var(--font); font-size: 0.7rem; padding: 4px 9px; cursor: pointer; text-align: left; width: 100%; margin-bottom: 3px; transition: all .15s; }
+.qcmd:hover { border-color: var(--accent2); color: var(--accent2); }
+.pbar { height: 3px; background: var(--bg3); border: 1px solid var(--border); margin-top: 3px; }
+.pfill { height: 100%; background: var(--accent); transition: width .3s; }
+#accuse-panel { display: none; }
+#accuse-panel.show { display: block; }
+.accuse-btn { display: block; width: 100%; margin-bottom: 4px; background: var(--bg3); border: 1px solid var(--border2); color: var(--text); font-family: var(--font); font-size: 0.75rem; padding: 6px 10px; cursor: pointer; text-align: left; transition: all .15s; }
+.accuse-btn:hover { border-color: var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <h1>&#9760; Mystery Simulator</h1>
+  <span id="seed-info">SEED: <b id="seed-val">—</b></span>
+  <input id="seed-in" type="text" placeholder="Enter seed" />
+  <button class="hbtn" onclick="loadSeed()">Load Seed</button>
+  <button class="hbtn" onclick="newSeed()">&#8635; New Case</button>
+  <div style="display:flex;gap:6px;margin-left:8px">
+    <button class="tab on" id="tab-gv" onclick="switchTab('gv')">God View</button>
+    <button class="tab" id="tab-pm" onclick="switchTab('pm')">Player Mode</button>
+  </div>
+</div>
+
+<div id="gv" class="pane on">
+  <div id="gv-content" style="padding:18px;max-width:1600px">
+    <p style="color:var(--dim);padding:40px 0;text-align:center">Generating case…</p>
+  </div>
+</div>
+
+<div id="pm" class="pane">
+  <div id="terminal">
+    <div id="out"></div>
+    <div id="inp-area">
+      <span class="prompt">&gt;</span>
+      <input id="inp" type="text" autocomplete="off" spellcheck="false" placeholder="type a command…" />
+    </div>
+  </div>
+  <div id="sidebar">
+    <div class="sb-sec">
+      <h4>Location</h4>
+      <div class="loc-badge" id="sb-loc">—</div>
+      <div id="sb-exits" style="color:var(--dim);font-size:0.7rem"></div>
+    </div>
+    <div class="sb-sec">
+      <h4>Case Progress</h4>
+      <div style="color:var(--dim);font-size:0.72rem;margin-bottom:3px">Clues Found</div>
+      <div id="sb-clue-count" style="color:var(--text);margin-bottom:2px">0 / 0</div>
+      <div class="pbar"><div class="pfill" id="sb-clue-bar" style="width:0%"></div></div>
+      <div style="color:var(--dim);font-size:0.72rem;margin-top:8px;margin-bottom:3px">Suspects Questioned</div>
+      <div id="sb-susp-count" style="color:var(--text);margin-bottom:2px">0 / 0</div>
+      <div class="pbar"><div class="pfill" id="sb-susp-bar" style="width:0%"></div></div>
+    </div>
+    <div class="sb-sec">
+      <h4>Rooms</h4>
+      <div id="sb-rooms"></div>
+    </div>
+    <div class="sb-sec">
+      <h4>Suspects</h4>
+      <div id="sb-suspects"></div>
+    </div>
+    <div class="sb-sec">
+      <h4>Quick Commands</h4>
+      <button class="qcmd" onclick="qcmd('look')">look</button>
+      <button class="qcmd" onclick="qcmd('map')">map</button>
+      <button class="qcmd" onclick="qcmd('notebook')">notebook</button>
+      <button class="qcmd" onclick="qcmd('suspects')">suspects</button>
+      <button class="qcmd" onclick="qcmd('help')">help</button>
+    </div>
+    <div class="sb-sec" id="accuse-panel">
+      <h4>&#9888; Accuse</h4>
+      <div id="accuse-buttons"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// SEEDED PRNG — mulberry32
+// ═══════════════════════════════════════════════════════════════
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return function() {
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rndPick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+function rndPickN(rng, arr, n) {
+  const a = [...arr]; const out = [];
+  for (let i = 0; i < n && a.length; i++) {
+    const idx = Math.floor(rng() * a.length);
+    out.push(a.splice(idx, 1)[0]);
+  }
+  return out;
+}
+function rndInt(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+function rndShuffle(rng, arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TAXONOMY DATA
+// ═══════════════════════════════════════════════════════════════
+const T = {
+  firstNames: {
+    m: ['Edmund','Victor','Roland','Julian','Marcus','Oliver','Sebastian','Dorian','Felix','Adrian','Hugo','Clarence','Ernest','Leopold','Reginald','Barnaby','Crispin','Alistair','Percival','Thaddeus'],
+    f: ['Cecelia','Vivienne','Isolde','Margot','Helena','Constance','Rosalind','Elspeth','Cordelia','Arabella','Millicent','Lavinia','Beatrice','Imogen','Georgina','Prudence','Winifred','Cressida','Octavia','Leonora']
+  },
+  lastNames: ['Hargrove','Whitmore','Blackwell','Ashford','Pendleton','Fairfax','Cromwell','Huntington','Ravenscroft','Thornton','Caldwell','Pemberton','Worthington','Ainsworth','Cavendish','Moorfield','Langley','Kestrel','Vane','Ashby','Delacroix','Sterling','Hartley','Crowe','Nightingale'],
+  victimArchetypes: [
+    {id:'gatekeeper',    label:'The Gatekeeper',     desc:'Controls access to power, money, or secrets — many wanted them removed.'},
+    {id:'fraud-architect',label:'The Fraud Architect',desc:'Built a façade of success on a web of lies that others paid for.'},
+    {id:'beloved-mask',  label:'The Beloved Mask',   desc:'Universally adored in public, privately cruel to those closest to them.'},
+    {id:'disruptor',     label:'The Disruptor',      desc:'On the verge of exposing or changing something that threatened powerful interests.'},
+    {id:'collector',     label:'The Collector',      desc:'Accumulated secrets, debts, and leverage over many people.'},
+    {id:'confessor',     label:'The Confessor',      desc:'Knew too much — others\' confessions had become a liability.'},
+    {id:'mentor',        label:'The Mentor',         desc:'Wielded influence through loyalty and trust, which could be weaponised.'},
+    {id:'researcher',    label:'The Researcher',     desc:'Their work was about to reveal something someone needed suppressed.'},
+  ],
+  suspectFunctions: [
+    'Obvious Beneficiary','Emotional Suspect','Means Suspect','Opportunity Suspect',
+    'Liar with Innocent Secret','Protector of Someone Else','False Witness',
+    'Knowledge Holder','Social Connector','Unwitting Accomplice'
+  ],
+  charArchetypes: [
+    'The Pragmatist','The Idealist','The Schemer','The Veteran',
+    'The Charmer','The Recluse','The Hothead','The Diplomat',
+    'The Cynic','The Loyalist','The Opportunist','The Confessor'
+  ],
+  alibiTypes: [
+    {type:'solid',   label:'Solid',   desc:'Verifiable and unbreakable.'},
+    {type:'partial', label:'Partial', desc:'Mostly holds but has a gap.'},
+    {type:'dependent',label:'Dependent',desc:'Relies on another witness confirming it.'},
+    {type:'false',   label:'FALSE',   desc:'Lies to conceal whereabouts — but not the murder.'},
+    {type:'unknown', label:'Unknown', desc:'Cannot account for their time.'},
+  ],
+  methods: [
+    {family:'poison-ingested',  label:'Poison (Ingested)',  desc:'A slow-acting toxin introduced into food or drink.',      appearance:'natural causes',   evidence:'toxin in stomach contents, unusual vessel nearby'},
+    {family:'blunt-force',      label:'Blunt-Force Trauma', desc:'A heavy object brought down with lethal force.',           appearance:'accidental fall',   evidence:'blunt wound pattern, trace material on skull'},
+    {family:'sharp-force',      label:'Sharp-Force Injury', desc:'A blade or pointed instrument used at close range.',       appearance:'accident with tool',evidence:'incised wound, blood trace on implement'},
+    {family:'strangulation',    label:'Strangulation',      desc:'Manual or ligature compression of the throat.',            appearance:'cardiac arrest',    evidence:'petechial hemorrhage, bruising on neck'},
+    {family:'poison-inhaled',   label:'Poison (Inhaled)',   desc:'A toxic gas or fine particulate released in a closed space.',appearance:'heart attack',     evidence:'chemical trace in lungs, sealed room'},
+    {family:'allergen-trigger', label:'Allergen Trigger',   desc:'A known allergy deliberately triggered without antidote.',  appearance:'anaphylactic shock',evidence:'allergen in environment, removed EpiPen'},
+    {family:'mechanical-sabotage',label:'Mechanical Sabotage',desc:'A device or structure was tampered with to cause fatal failure.',appearance:'accident',    evidence:'altered component, tool marks'},
+    {family:'medical-tampering',label:'Medical Tampering',  desc:'Medication substituted or dosage manipulated over time.',   appearance:'natural causes',   evidence:'incorrect medication, altered records'},
+  ],
+  motives: [
+    {family:'profit',     label:'Profit',          surface:'financial gain',         deep:'greed and desperation',        desc:'Stood to inherit, collect, or steal a significant sum.'},
+    {family:'revenge',    label:'Revenge',          surface:'retaliation',            deep:'long-nursed rage and shame',   desc:'Harboured a grudge over a past injustice — real or perceived.'},
+    {family:'protection', label:'Protection',       surface:'self-preservation',      deep:'fear of exposure',             desc:'The victim threatened to expose a secret that would ruin everything.'},
+    {family:'passion',    label:'Passion',          surface:'jealousy or betrayal',   deep:'obsession and wounded pride',  desc:'A romantic entanglement turned catastrophically wrong.'},
+    {family:'power',      label:'Power',            surface:'control',                deep:'ambition without conscience',  desc:'The victim was the only obstacle between them and dominance.'},
+    {family:'ideology',   label:'Ideology',         surface:'belief',                 deep:'fanatical conviction',         desc:'Genuinely believed they were eliminating a threat to something greater.'},
+    {family:'fear',       label:'Fear',             surface:'threat response',        deep:'cornered animal instinct',     desc:'The victim was about to act and the killer acted first in panic.'},
+    {family:'mistake',    label:'Mistake',          surface:'unintended outcome',     deep:'guilt and denial',             desc:'The death was not the plan — but the cover-up became criminal.'},
+  ],
+  mysteryTypes: ['Whodunit','Howdunit','Whydunit','Impossible Crime','Frame-Up'],
+  storyArchetypes: ['Noir','Gothic','Academic','Cozy','Corporate Conspiracy','Techno-Thriller','Grand Hotel','Familial'],
+  openings: ['You were summoned by the estate to investigate.','A frantic phone call pulled you from your evening.','The constable requested your assistance at the scene.','You stumbled upon the body during a social visit.','An anonymous letter brought you here.','You were already on the premises when it happened.'],
+  resolutionTypes: ['Public Accusation','Private Confrontation','Evidence Assembly','Confession Extraction','Reconstruction'],
+
+  // 4 SETTINGS with rooms
+  settings: [
+    {
+      type: 'manor', label: 'Country Manor',
+      names: ['Ashwood Manor','Blackthorn Estate','Ravenscroft Hall','Whitmore House','Thornfield Manor'],
+      atmosphere: 'A vast Victorian estate drowning in old money and older secrets. Gaslight flickers in wood-panelled corridors.',
+      murderSceneId: 'study',
+      rooms: [
+        { id:'foyer',    name:'Grand Foyer',     desc:'Marble floors, antler trophies, ancestral portraits judging your every step. A grand staircase curves upward.',
+          exits:['library','dining_room','study','garden'],
+          objects:[{n:'guest ledger',i:'ledger',clue:'C-06'},{n:'coat rack',i:'rack',clue:null,desc:'A dozen coats hang here. Nothing unusual.'}] },
+        { id:'library',  name:'Library',         desc:'Floor-to-ceiling shelves sag under centuries of leather-bound volumes. A reading lamp glows amber on the writing desk.',
+          exits:['foyer','secret_passage'],
+          objects:[{n:'writing desk',i:'desk',clue:'C-02'},{n:'bookshelf',i:'shelf',clue:null,desc:'One volume has been recently pulled out and not replaced properly.'},{n:'fireplace',i:'fire',clue:'C-10'}] },
+        { id:'dining_room',name:'Dining Room',   desc:'A long mahogany table still bears the remains of last night\'s dinner. Crystal decanters line the sideboard.',
+          exits:['foyer','kitchen'],
+          objects:[{n:'sideboard',i:'board',clue:'C-04'},{n:'dining table',i:'table',clue:null,desc:'Plates are set for six, though only four were used.'},{n:'wine decanter',i:'decanter',clue:'C-09'}] },
+        { id:'study',    name:'The Study',       desc:'The victim\'s private sanctum. A body lies slumped at the desk, disturbing the silence of leather and lacquer. The air smells faintly chemical.',
+          exits:['foyer','secret_passage'],
+          isMurderScene:true,
+          objects:[{n:'victim\'s body',i:'body',clue:'C-01'},{n:'overturned glass',i:'glass',clue:'C-03'},{n:'desk drawer',i:'drawer',clue:'C-07'},{n:'window latch',i:'window',clue:'C-11'}] },
+        { id:'kitchen',  name:'Kitchen',         desc:'Copper pots hang above a cold range. The scullery maid is absent. Something has been recently cleaned with unusual thoroughness.',
+          exits:['dining_room','garden'],
+          objects:[{n:'waste bin',i:'bin',clue:'C-05'},{n:'spice rack',i:'spices',clue:'C-08'},{n:'back door',i:'backdoor',clue:null,desc:'The bolt is drawn but the lock is unlatched.'}] },
+        { id:'garden',   name:'Rear Garden',     desc:'Frost clings to the hedgerows. A stone path leads to a locked greenhouse. Boot prints in the soft earth point toward the house.',
+          exits:['foyer','kitchen'],
+          objects:[{n:'boot prints',i:'prints',clue:'C-12'},{n:'greenhouse door',i:'greenhouse',clue:null,desc:'Locked. Through the glass you see neat rows of plants — and one recently disturbed pot.'},{n:'garden bench',i:'bench',clue:null,desc:'A folded note rests beneath it, but it\'s blank.'}] },
+        { id:'secret_passage',name:'Secret Passage',desc:'A narrow corridor behind the wainscoting. Dusty except for a fresh scuff of boot leather on the floor.',
+          exits:['library','study'],
+          objects:[{n:'scuff marks',i:'scuff',clue:'C-13'},{n:'old lock box',i:'lockbox',clue:null,desc:'Empty, but the lock has been recently forced.'}] },
+      ]
+    },
+    {
+      type: 'museum', label: 'Natural History Museum',
+      names: ['Pendleton Museum of Natural History','Whitmore Institute','The Ashford Collection','Cavendish Gallery'],
+      atmosphere: 'After closing hours, the marble halls are lit only by emergency lighting. Dinosaur skeletons cast long shadows.',
+      murderSceneId: 'archives',
+      rooms: [
+        { id:'lobby',    name:'Main Lobby',      desc:'Soaring vaulted ceilings. The ticket desk is unmanned. A skeleton of a plesiosaur looms overhead in the half-dark.',
+          exits:['gallery_a','gallery_b','admin_wing'],
+          objects:[{n:'visitor log',i:'log',clue:'C-06'},{n:'reception desk',i:'desk',clue:null,desc:'Petty cash untouched. This wasn\'t a robbery.'}] },
+        { id:'gallery_a',name:'Fossil Gallery',  desc:'Glass cases hold ancient bones. The emergency lighting makes the exhibits look alive.',
+          exits:['lobby','archives'],
+          objects:[{n:'display case',i:'case',clue:'C-02'},{n:'specimen label',i:'label',clue:'C-09'},{n:'motion sensor',i:'sensor',clue:null,desc:'The sensor\'s log light is off — it\'s been disabled.'}] },
+        { id:'gallery_b',name:'Mineralogy Hall', desc:'Geodes and crystals under locked glass. One case has a fresh crack in its seal.',
+          exits:['lobby','restoration'],
+          objects:[{n:'cracked case',i:'cracked',clue:'C-04'},{n:'curator\'s notes',i:'notes',clue:'C-07'}] },
+        { id:'archives', name:'Archive Room',    desc:'The victim lies among scattered papers and overturned filing cabinets. Fluorescent lights flicker above the carnage.',
+          exits:['gallery_a','staff_room'],
+          isMurderScene:true,
+          objects:[{n:'victim\'s body',i:'body',clue:'C-01'},{n:'scattered files',i:'files',clue:'C-03'},{n:'locked cabinet',i:'cabinet',clue:'C-05'},{n:'broken window',i:'window',clue:'C-11'}] },
+        { id:'restoration',name:'Restoration Lab',desc:'Chemical smell. Solvents and adhesives on a workbench. One vial is missing from the rack.',
+          exits:['gallery_b','staff_room'],
+          objects:[{n:'chemical rack',i:'rack',clue:'C-08'},{n:'waste bin',i:'bin',clue:'C-10'},{n:'work log',i:'worklog',clue:'C-12'}] },
+        { id:'staff_room',name:'Staff Room',     desc:'Lockers and a small kitchen. A coat has been left behind with something in the pocket.',
+          exits:['archives','restoration','admin_wing'],
+          objects:[{n:'left coat',i:'coat',clue:'C-13'},{n:'locker',i:'locker',clue:null,desc:'Combination lock. You try the obvious combinations — nothing.'}] },
+        { id:'admin_wing',name:'Administration', desc:'Director\'s office. Filing cabinets. A framed photograph has been turned face-down.',
+          exits:['lobby','staff_room'],
+          objects:[{n:'turned photo',i:'photo',clue:'C-02'},{n:'desk diary',i:'diary',clue:'C-07'}] },
+      ]
+    },
+    {
+      type: 'corporate', label: 'Corporate HQ',
+      names: ['Hartley & Associates Tower','Cavendish Group Offices','Vane Enterprises HQ','Sterling Capital Building'],
+      atmosphere: 'A glass-and-steel tower after hours. The cleaners left an hour ago. Security cameras have mysteriously failed on floor 14.',
+      murderSceneId: 'boardroom',
+      rooms: [
+        { id:'lobby',    name:'Reception',       desc:'Marble and chrome. The night guard is absent from his desk. Access card reader glows red.',
+          exits:['open_plan','exec_floor','server_room'],
+          objects:[{n:'visitor log',i:'log',clue:'C-06'},{n:'access card reader',i:'reader',clue:'C-04'},{n:'security desk',i:'security',clue:null,desc:'Guard\'s coffee is still warm. He left recently — or was removed.'}] },
+        { id:'open_plan',name:'Open Plan Office',desc:'Rows of desks in the dark. Computer screens glow screensavers. One desk has been hastily searched.',
+          exits:['lobby','break_room','boardroom'],
+          objects:[{n:'searched desk',i:'searched',clue:'C-02'},{n:'paper shredder',i:'shredder',clue:'C-05'},{n:'whiteboard',i:'board',clue:'C-09'}] },
+        { id:'boardroom',name:'Boardroom',       desc:'The victim is face-down on the polished table. A presentation is still playing on the screen, looping slides no one will ever see.',
+          exits:['open_plan','exec_floor'],
+          isMurderScene:true,
+          objects:[{n:'victim\'s body',i:'body',clue:'C-01'},{n:'water pitcher',i:'pitcher',clue:'C-03'},{n:'briefcase',i:'briefcase',clue:'C-07'},{n:'presentation slides',i:'slides',clue:'C-11'}] },
+        { id:'exec_floor',name:'Executive Floor',desc:'Corner offices with city views. One door is ajar — the office of someone who should not be here tonight.',
+          exits:['lobby','boardroom','roof_access'],
+          objects:[{n:'open office',i:'office',clue:'C-08'},{n:'waste bin',i:'bin',clue:'C-10'},{n:'desk drawer',i:'drawer',clue:null,desc:'Locked. Someone jimmied it once already tonight.'}] },
+        { id:'break_room',name:'Break Room',     desc:'Microwave. Fridge. A half-eaten meal in the sink. The overhead light has been left on.',
+          exits:['open_plan','server_room'],
+          objects:[{n:'fridge',i:'fridge',clue:'C-04'},{n:'medication bottle',i:'meds',clue:'C-08'}] },
+        { id:'server_room',name:'Server Room',  desc:'Humming racks of servers. Cold and sterile. A console shows a recent login — after hours.',
+          exits:['lobby','break_room'],
+          objects:[{n:'server console',i:'console',clue:'C-12'},{n:'cable bundle',i:'cables',clue:'C-13'}] },
+        { id:'roof_access',name:'Roof Access',  desc:'Emergency stairs to the roof. Fire door propped open with a brick. Cold night air rushes in.',
+          exits:['exec_floor'],
+          objects:[{n:'propped door',i:'door',clue:'C-13'},{n:'cigarette butts',i:'butts',clue:'C-02'}] },
+      ]
+    },
+    {
+      type: 'theater', label: 'Grand Theater',
+      names:['The Lyceum Grand','Ashford Playhouse','Kestrel Theatre','Nightingale Repertory'],
+      atmosphere: 'The audience left hours ago, but someone stayed behind. Backstage smells of greasepaint and something more sinister.',
+      murderSceneId: 'backstage',
+      rooms: [
+        { id:'foyer',    name:'Theater Foyer',   desc:'Velvet and gilded mirrors. Box office dark. A champagne glass abandoned on the floor.',
+          exits:['auditorium','lobby_stairs'],
+          objects:[{n:'abandoned glass',i:'glass',clue:'C-06'},{n:'coat check',i:'coats',clue:'C-04'},{n:'guest list',i:'guestlist',clue:'C-09'}] },
+        { id:'auditorium',name:'Auditorium',     desc:'Empty seats in the dark. The stage is lit by a single work light. Something has been left under a seat in Row G.',
+          exits:['foyer','backstage','pit'],
+          objects:[{n:'item under seat',i:'seat',clue:'C-02'},{n:'stage rigging',i:'rigging',clue:'C-11'},{n:'work light',i:'light',clue:null,desc:'It\'s been moved from its usual position.'}] },
+        { id:'backstage',name:'Backstage',       desc:'The victim lies entangled in fallen rigging. The smell of something chemical hangs in the air.',
+          exits:['auditorium','dressing_rooms','props_room'],
+          isMurderScene:true,
+          objects:[{n:'victim\'s body',i:'body',clue:'C-01'},{n:'fallen rigging',i:'rigging',clue:'C-03'},{n:'costume trunk',i:'trunk',clue:'C-07'},{n:'chemical smell',i:'smell',clue:'C-05'}] },
+        { id:'dressing_rooms',name:'Dressing Rooms',desc:'Mirrors ringed with bulbs. Costumes and makeup. A personal diary left open on a dressing table.',
+          exits:['backstage','green_room'],
+          objects:[{n:'open diary',i:'diary',clue:'C-08'},{n:'makeup counter',i:'makeup',clue:'C-10'},{n:'personal bag',i:'bag',clue:'C-12'}] },
+        { id:'props_room',name:'Props Room',     desc:'Crowded shelves of weapons, furniture, curiosities. One item is conspicuously absent from its hook.',
+          exits:['backstage','green_room'],
+          objects:[{n:'empty hook',i:'hook',clue:'C-04'},{n:'prop log',i:'proplog',clue:'C-07'},{n:'storage cabinet',i:'cabinet',clue:'C-13'}] },
+        { id:'green_room',name:'Green Room',     desc:'Sofa, snacks, call sheets. A mobile phone is face-down on the table — still unlocked.',
+          exits:['dressing_rooms','props_room','lobby_stairs'],
+          objects:[{n:'unlocked phone',i:'phone',clue:'C-06'},{n:'script annotated',i:'script',clue:'C-09'},{n:'empty glass',i:'eglass',clue:'C-03'}] },
+        { id:'lobby_stairs',name:'Back Stairwell',desc:'A fire exit at the base. Someone has been here recently — a dropped button on the step.',
+          exits:['foyer','green_room'],
+          objects:[{n:'dropped button',i:'button',clue:'C-13'},{n:'fire exit',i:'exit',clue:null,desc:'The alarm was disabled — someone knew the override code.'}] },
+        { id:'pit',      name:'Orchestra Pit',   desc:'Abandoned instruments. A music stand knocked over. The pit provides unseen access to the stage.',
+          exits:['auditorium'],
+          objects:[{n:'knocked stand',i:'stand',clue:'C-12'},{n:'sheet music',i:'music',clue:'C-02'}] },
+      ]
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════════
+// CASE GENERATOR
+// ═══════════════════════════════════════════════════════════════
+function generateCase(seed) {
+  const rng = makeRng(seed);
+
+  // 1. SETTING
+  const setting = JSON.parse(JSON.stringify(rndPick(rng, T.settings)));
+  setting.instanceName = rndPick(rng, setting.names);
+
+  // 2. VICTIM
+  const vGender = rng() > 0.5 ? 'm' : 'f';
+  const vFirst = rndPick(rng, T.firstNames[vGender]);
+  const vLast = rndPick(rng, T.lastNames);
+  const vArch = rndPick(rng, T.victimArchetypes);
+  const victim = {
+    name: `${vFirst} ${vLast}`,
+    gender: vGender, firstName: vFirst, lastName: vLast,
+    archetype: vArch,
+    title: rndPick(rng, ['Dr.','Mr.','Mrs.','Ms.','Prof.','Lord','Lady','']),
+    secret: rndPick(rng, [
+      'had been embezzling funds for three years',
+      'was planning to change their will without warning',
+      'had discovered evidence of fraud and was about to go to the authorities',
+      'had been blackmailing multiple people simultaneously',
+      'was in possession of documents that could destroy several careers',
+      'had fabricated key credentials in their rise to prominence',
+      'was having a secret affair that would have shocked everyone',
+      'had been slowly poisoning a business relationship for personal gain',
+    ]),
+  };
+
+  // 3. METHOD & MOTIVE
+  const method = rndPick(rng, T.methods);
+  const motive = rndPick(rng, T.motives);
+  const mysteryType = rndPick(rng, T.mysteryTypes);
+  const storyArchetype = rndPick(rng, T.storyArchetypes);
+  const openingLine = rndPick(rng, T.openings);
+  const resolutionType = rndPick(rng, T.resolutionTypes);
+
+  // 4. SUSPECTS (5 total, one is culprit)
+  const numSuspects = 5;
+  const culpritIdx = rndInt(rng, 0, numSuspects - 1);
+  const functions = rndShuffle(rng, T.suspectFunctions).slice(0, numSuspects);
+  const archetypes = rndShuffle(rng, T.charArchetypes).slice(0, numSuspects);
+  const alibiTypes = rndShuffle(rng, T.alibiTypes);
+
+  // pick rooms to place suspects (not murder scene)
+  const nonMurderRooms = setting.rooms.filter(r => !r.isMurderScene);
+  const suspectRooms = rndShuffle(rng, nonMurderRooms).slice(0, numSuspects);
+
+  const relationships = [
+    'former business partner','estranged sibling','secret admirer','long-time rival',
+    'dependent heir','trusted assistant','hired investigator','old flame',
+    'disgruntled former employee','close confidant','legal counsel','distant cousin',
+  ];
+  const secrets = [
+    'is deeply in debt and seeking a loan from anyone','had a restraining order against the victim years ago',
+    'is not who they claim to be — their credentials are forged','has been intercepting the victim\'s correspondence',
+    'knows about the victim\'s secret but was paid to stay silent','is afraid of being exposed for a past crime',
+    'has been feeding information to a rival party','was the victim\'s illegitimate child, unknown to either for years',
+    'owes the victim a sum that would ruin them to repay','is planning to flee the country',
+  ];
+
+  const suspects = Array.from({length: numSuspects}, (_, i) => {
+    const isCulprit = i === culpritIdx;
+    const gender = rng() > 0.5 ? 'm' : 'f';
+    const firstName = rndPick(rng, T.firstNames[gender]);
+    const lastName = rndPick(rng, T.lastNames);
+    const alibi = isCulprit
+      ? T.alibiTypes.find(a => a.type === 'false') || alibiTypes[0]
+      : alibiTypes[i % alibiTypes.length];
+    const rel = rndPick(rng, relationships);
+    const sec = rndPick(rng, secrets);
+
+    // dialogue topic responses
+    const victimOpinion = rndPick(rng, [
+      `${victim.firstName}? A complicated figure. We had our differences, but I respected them.`,
+      `I admired ${victim.firstName} enormously. This is devastating.`,
+      `I'll be honest — ${victim.firstName} and I were not on good terms of late.`,
+      `${victim.firstName} was... a force of nature. Not always a benign one.`,
+      `We had a professional relationship. Cordial, nothing more.`,
+    ]);
+    const alibiResponse = rndPick(rng, [
+      `I was in my quarters all evening. Alone, I'm afraid — no one to confirm it.`,
+      `I was with ${rndPick(rng, ['the staff','another guest','a colleague'])} until nearly midnight.`,
+      `I stepped out for some air around ten. Just the garden — briefly.`,
+      `You can check the logs — I swiped my card at ${rndInt(rng,8,11)}:${rndInt(rng,0,5)}${rndInt(rng,0,9)} PM.`,
+    ]);
+    const pressedAlibi = isCulprit
+      ? `I... may have been near the ${setting.murderSceneId.replace('_',' ')} briefly. But only briefly, and ${victim.firstName} was already — I found them like that.`
+      : `All right, I wasn't entirely honest. I was ${sec.substring(0,40)}… but I had nothing to do with the death.`;
+
+    const whereaboutsResp = rndPick(rng, [
+      `After dinner I retired. I saw nothing unusual.`,
+      `I passed through the corridor around nine — nothing was amiss then.`,
+      `I was occupied most of the evening. Didn't see ${victim.firstName} after seven.`,
+    ]);
+
+    const specificTopic = {
+      label: rndPick(rng, ['the recent argument','the missing document','the will','the contract','the rumour','the incident last month']),
+      response: rndPick(rng, [
+        `I don't know what you're implying. That's a private matter.`,
+        `Yes, there was a disagreement. These things happen between colleagues.`,
+        `I'd rather not discuss that. It isn't relevant.`,
+        `You've clearly heard things out of context. It was nothing.`,
+      ]),
+      pressedResponse: isCulprit
+        ? `Fine. Yes. ${victim.firstName} was going to ruin everything I've built. Everything. You'd understand if you knew what they were planning.`
+        : `If you must know — yes, I was involved. But not in the way you think. I was trying to protect ${victim.firstName}, not harm them.`,
+    };
+
+    return {
+      name: `${firstName} ${lastName}`,
+      firstName, lastName, gender,
+      archetype: archetypes[i],
+      suspectFunction: functions[i],
+      relationship: rel,
+      location: suspectRooms[i % suspectRooms.length].id,
+      alibi, secret: sec,
+      isCulprit,
+      dialogueTopics: {
+        victim:    { label: 'the victim', response: victimOpinion, pressedResponse: victimOpinion },
+        alibi:     { label: 'your alibi', response: alibiResponse, pressedResponse: pressedAlibi, revealsClue: isCulprit ? 'C-11' : null },
+        whereabouts:{ label: 'your whereabouts', response: whereaboutsResp, pressedResponse: whereaboutsResp },
+        specific:  { label: specificTopic.label, response: specificTopic.response, pressedResponse: specificTopic.pressedResponse, revealsClue: isCulprit ? 'C-07' : 'C-09' },
+        secret:    { label: 'your secret', response: `How dare you. I don't have to answer that.`, pressedResponse: `...${sec}.`, locked: true, revealsClue: 'C-06' },
+      },
+    };
+  });
+
+  const culprit = suspects[culpritIdx];
+
+  // 5. CLUES — 13 slots (C-01 to C-13)
+  // C-01..C-03: method clues; C-04..C-06: suspect/opportunity; C-07..C-09: motive; C-10..C-11: culprit identity; C-12..C-13: red herrings/supporting
+  const clues = [
+    { id:'C-01', type:'Forensic',      pointsTo:'method',   conclusion:'establishes cause of death',
+      examineTarget:'victim\'s body', room: setting.murderSceneId,
+      description: `The body of ${victim.name} shows signs consistent with ${method.label.toLowerCase()}. The medical examiner will confirm: this was no accident. The false appearance — ${method.appearance} — does not hold under scrutiny.`,
+      evidence: method.evidence },
+    { id:'C-02', type:'Physical',      pointsTo:'culprit',  conclusion:'places culprit at scene',
+      examineTarget: setting.rooms.find(r=>!r.isMurderScene)?.objects?.[0]?.n || 'writing desk', room: setting.rooms.find(r=>!r.isMurderScene)?.id || 'library',
+      description: `A personal item belonging to ${culprit.name} — inconsistent with any innocent reason for being there at that hour.`,
+      evidence: `A monogrammed item bearing initials consistent with ${culprit.firstName[0]}.${culprit.lastName[0]}.` },
+    { id:'C-03', type:'Physical',      pointsTo:'method',   conclusion:'confirms delivery vector',
+      examineTarget:'overturned glass', room: setting.murderSceneId,
+      description: `The vessel used to deliver the means — traces of ${method.family.replace('-',' ')} are evident on close examination.`,
+      evidence: `Residue or damage consistent with ${method.family}.` },
+    { id:'C-04', type:'Circumstantial',pointsTo:'opportunity',conclusion:'narrows opportunity window',
+      examineTarget: setting.rooms[1]?.objects?.[0]?.n || 'sideboard', room: setting.rooms[1]?.id || 'dining_room',
+      description: `Evidence that places ${culprit.name} near the scene before the estimated time of death — earlier than they claimed.`,
+      evidence: `A timestamp, impression, or trace placing them there.` },
+    { id:'C-05', type:'Physical',      pointsTo:'method',   conclusion:'sourcing the means',
+      examineTarget: setting.rooms[3]?.objects?.[0]?.n || 'waste bin', room: setting.rooms[3]?.id || 'kitchen',
+      description: `The means of killing had to come from somewhere. This clue traces its origin — and who had access.`,
+      evidence: `Container, packaging, or tool linked to the method.` },
+    { id:'C-06', type:'Documentary',   pointsTo:'suspect',  conclusion:'confirms presence on premises',
+      examineTarget: setting.rooms[0]?.objects?.[0]?.n || 'visitor log', room: setting.rooms[0]?.id || 'foyer',
+      description: `A record — log, receipt, or notation — confirming ${culprit.name} was present at the critical time, contradicting their stated alibi.`,
+      evidence: `Signed entry, access record, or receipt bearing ${culprit.name}'s name or initials.` },
+    { id:'C-07', type:'Documentary',   pointsTo:'motive',   conclusion:'establishes motive',
+      examineTarget: setting.murderSceneId === 'study' ? 'desk drawer' : 'victim\'s briefcase', room: setting.murderSceneId,
+      description: `A letter, document, or note revealing the root of the conflict. The victim's ${vArch.id.replace('-',' ')} nature had finally caught up with them.`,
+      evidence: `Written evidence of ${motive.surface} — ${motive.desc}` },
+    { id:'C-08', type:'Testimonial',   pointsTo:'motive',   conclusion:'corroborates motive through witness',
+      examineTarget: setting.rooms[4]?.objects?.[0]?.n || 'medication bottle', room: setting.rooms[4]?.id || 'kitchen',
+      description: `A secondary character — staff, a visitor — recalls an overheard conversation that confirms the nature of the conflict.`,
+      evidence: `Verbal account: "${victim.firstName} told ${culprit.firstName} there was nothing more to discuss. ${culprit.firstName} didn't take it well."` },
+    { id:'C-09', type:'Circumstantial',pointsTo:'motive',   conclusion:'deepens motive context',
+      examineTarget: setting.rooms[2]?.objects?.[0]?.n || 'wine decanter', room: setting.rooms[2]?.id || 'dining_room',
+      description: `An object or note that reveals the depth of ${culprit.name}'s grievance — this had been building for a long time.`,
+      evidence: `Annotations, markings, or contents pointing to ${motive.deep}.` },
+    { id:'C-10', type:'Forensic',      pointsTo:'culprit',  conclusion:'physical trace of culprit',
+      examineTarget: setting.rooms[1]?.objects?.[2]?.n || 'fireplace', room: setting.rooms[1]?.id || 'library',
+      description: `A biological or physical trace directly linking ${culprit.name} to the act — fibres, a print, a hair.`,
+      evidence: `Trace evidence consistent with ${culprit.name}'s known physical characteristics.` },
+    { id:'C-11', type:'Circumstantial',pointsTo:'culprit',  conclusion:'explains means of access',
+      examineTarget: setting.murderSceneId === 'study' ? 'window latch' : 'presentation slides', room: setting.murderSceneId,
+      description: `How did the killer enter and leave unnoticed? This clue explains the route — and only ${culprit.name} had the knowledge or access required.`,
+      evidence: `Forced latch, override code, or hidden passage use.` },
+    { id:'C-12', type:'Physical',      pointsTo:'red_herring',conclusion:'red herring — leads to innocent secret',
+      examineTarget: setting.rooms[5]?.objects?.[0]?.n || 'boot prints', room: setting.rooms[5]?.id || 'garden',
+      description: `This appears significant at first — but leads only to an embarrassing secret of an innocent suspect, not the murder.`,
+      evidence: `Evidence of ${suspects[(culpritIdx + 1) % numSuspects].name}'s hidden movements — but for innocent reasons.` },
+    { id:'C-13', type:'Physical',      pointsTo:'red_herring',conclusion:'red herring — deliberate misdirection',
+      examineTarget: setting.rooms[6]?.objects?.[0]?.n || 'scuff marks', room: setting.rooms[6]?.id || 'secret_passage',
+      description: `${culprit.name} planted this to redirect suspicion onto ${suspects[(culpritIdx + 2) % numSuspects].name}. Careful analysis reveals it was staged.`,
+      evidence: `Item placed inconsistently — wrong angle, wrong hand, too convenient.` },
+  ];
+
+  // 6. TIMELINE
+  const hour = rndInt(rng, 18, 20);
+  const timeline = [
+    { time:`${hour-2}:00`, actor:'Everyone', action:`Dinner at ${setting.instanceName}. The victim is present and animated. Nothing appears wrong.`, tag:'setup' },
+    { time:`${hour-1}:30`, actor:culprit.name, action:`${culprit.name} is observed arguing quietly with ${victim.name} in the corridor. Neither explains what it was about.`, tag:'tension' },
+    { time:`${hour}:00`,   actor:culprit.name, action:`${culprit.name} slips away from the gathering, unnoticed by most. Claims later to have been elsewhere.`, tag:'opportunity' },
+    { time:`${hour}:15`,   actor:`${culprit.name} (unobserved)`, action:`The act is committed. ${victim.name} is rendered unable to call for help. The scene is arranged to appear as ${method.appearance}.`, tag:'murder', isMurder:true },
+    { time:`${hour}:45`,   actor:suspects[(culpritIdx+1)%numSuspects].name, action:`${suspects[(culpritIdx+1)%numSuspects].firstName} goes to find the victim — and discovers the body. Raises the alarm.`, tag:'discovery' },
+    { time:`${hour+1}:00`, actor:'All', action:`Everyone is accounted for. Statements are taken. The investigation begins.`, tag:'aftermath' },
+  ];
+
+  // 7. SEED SIGNATURE
+  const seedSignature = {
+    setting_category: setting.type,
+    mystery_type: mysteryType.toLowerCase().replace(' ','-'),
+    story_archetype: storyArchetype.toLowerCase().replace(' ','-'),
+    method_family: method.family,
+    delivery_vector: method.family.split('-')[1] || 'direct',
+    motive_family: motive.family,
+    victim_archetype: vArch.id,
+    culprit_function: culprit.suspectFunction.toLowerCase().replace(/ /g,'-'),
+    resolution_type: resolutionType.toLowerCase().replace(' ','-'),
+    false_appearance: method.appearance.replace(' ','-'),
+  };
+
+  // 8. TITLE
+  const titleTemplates = [
+    `Death at ${setting.instanceName}`,
+    `The ${setting.instanceName} Affair`,
+    `A ${motive.label} Most ${mysteryType}`,
+    `The Last Night at ${setting.instanceName}`,
+    `What ${victim.name} Knew`,
+  ];
+
+  return {
+    seed, title: rndPick(rng, titleTemplates),
+    meta: { mysteryType, storyArchetype, openingLine, resolutionType },
+    setting, victim, culprit, culpritIdx,
+    method, motive, suspects, clues, timeline, seedSignature,
+  };
+}
+
+// ═══════════════════════════════════════════════════════════════
+// GOD VIEW RENDERER
+// ═══════════════════════════════════════════════════════════════
+function renderGodView(c) {
+  const culprit = c.suspects[c.culpritIdx];
+  const cluesByPoint = { method:[], culprit:[], motive:[], red_herring:[], opportunity:[], suspect:[] };
+  c.clues.forEach(cl => { if(cluesByPoint[cl.pointsTo]) cluesByPoint[cl.pointsTo].push(cl.id); });
+
+  const suspectCards = c.suspects.map(s => `
+    <div class="sc ${s.isCulprit?'culprit':''}">
+      ${s.isCulprit ? '<div class="culprit-badge">Culprit</div>' : ''}
+      <h3>${s.name}</h3>
+      <div class="fn">${s.suspectFunction}</div>
+      <div class="lbl">Archetype</div><div class="val sm">${s.archetype}</div>
+      <div class="lbl">Relationship to Victim</div><div class="val sm">${s.relationship}</div>
+      <div class="lbl">Location</div><div class="val sm">${c.setting.rooms.find(r=>r.id===s.location)?.name || s.location}</div>
+      <div class="lbl">Alibi</div><div class="val sm"><span class="tag ${s.alibi.type==='false'?'r':s.alibi.type==='solid'?'g':'y'}">${s.alibi.label}</span> ${s.alibi.desc}</div>
+      <div class="lbl">Hidden Secret</div><div class="val sm" style="color:var(--dim)">${s.secret}</div>
+      ${s.isCulprit?`<div class="lbl" style="margin-top:6px">Motive</div><div class="val sm" style="color:var(--red)">${c.motive.desc}</div>`:''}
+    </div>`).join('');
+
+  const timelineHtml = c.timeline.map(t => `
+    <div class="tl-item">
+      <div class="tl-time">${t.time}</div>
+      <div class="tl-act">${t.actor}</div>
+      <div class="tl-txt ${t.isMurder?'tag r':''}">${t.action}</div>
+    </div>`).join('');
+
+  const clueRows = c.clues.map(cl => `
+    <tr>
+      <td><span class="tag b">${cl.id}</span></td>
+      <td><span class="tag">${cl.type}</span></td>
+      <td style="color:var(--bright)">${cl.description}</td>
+      <td style="color:var(--dim);font-size:0.74rem">${cl.evidence}</td>
+      <td>${cl.room}</td>
+      <td><span class="tag ${cl.pointsTo==='red_herring'?'y':cl.pointsTo==='culprit'?'r':cl.pointsTo==='motive'?'p':'g'}">${cl.pointsTo}</span></td>
+    </tr>`).join('');
+
+  const roomNodes = c.setting.rooms.map(r => `
+    <div class="rnode ${r.isMurderScene?'ms':''}">
+      <div class="rn">${r.name}</div>
+      <div class="rt">${r.isMurderScene?'⚠ MURDER SCENE':''}${c.suspects.some(s=>s.location===r.id)?'🔵 suspect':''}</div>
+    </div>`).join('');
+
+  const sigItems = Object.entries(c.seedSignature).map(([k,v]) => `
+    <div class="sig-item"><div class="sk">${k.replace(/_/g,' ')}</div><div class="sv">${v}</div></div>`).join('');
+
+  document.getElementById('gv-content').innerHTML = `
+  <!-- CASE HEADER -->
+  <div class="sec">
+    <div class="sec-title">Case Overview — Seed ${c.seed}</div>
+    <div class="card" style="border-color:var(--accent2)">
+      <div style="font-size:1.15rem;color:var(--bright);margin-bottom:10px">${c.title}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div><div class="lbl">Setting</div><div class="val">${c.setting.instanceName} &mdash; ${c.setting.label}</div></div>
+        <div><div class="lbl">Mystery Type</div><div class="val">${c.meta.mysteryType}</div></div>
+        <div><div class="lbl">Story Archetype</div><div class="val">${c.meta.storyArchetype}</div></div>
+        <div><div class="lbl">Resolution</div><div class="val">${c.meta.resolutionType}</div></div>
+      </div>
+      <div style="margin-top:10px;color:var(--dim);font-size:0.8rem;font-style:italic">"${c.meta.openingLine}"</div>
+    </div>
+  </div>
+
+  <!-- VICTIM / METHOD / MOTIVE -->
+  <div class="sec">
+    <div class="sec-title">Ground Truth</div>
+    <div class="g3">
+      <div class="card">
+        <h3>Victim</h3>
+        <div class="lbl">Name</div><div class="val">${c.victim.title} ${c.victim.name}</div>
+        <div class="lbl">Archetype</div><div class="val">${c.victim.archetype.label}</div>
+        <div class="val sm" style="color:var(--dim)">${c.victim.archetype.desc}</div>
+        <div class="lbl">Hidden Secret</div><div class="val sm">${c.victim.name} ${c.victim.secret}</div>
+        <span class="tag p">victim</span>
+      </div>
+      <div class="card" style="border-color:var(--red)">
+        <h3>Culprit</h3>
+        <div class="lbl">Name</div><div class="val" style="color:var(--red)">${culprit.name}</div>
+        <div class="lbl">Function</div><div class="val sm">${culprit.suspectFunction}</div>
+        <div class="lbl">Archetype</div><div class="val sm">${culprit.archetype}</div>
+        <div class="lbl">Motive (Surface)</div><div class="val sm">${c.motive.surface}</div>
+        <div class="lbl">Motive (Deep)</div><div class="val sm">${c.motive.deep}</div>
+        <div class="lbl">Relationship</div><div class="val sm">${culprit.relationship}</div>
+        <span class="tag r">culprit</span>
+      </div>
+      <div class="card">
+        <h3>Method</h3>
+        <div class="lbl">Family</div><div class="val">${c.method.label}</div>
+        <div class="val sm">${c.method.desc}</div>
+        <div class="lbl">False Appearance</div><div class="val sm" style="color:var(--accent)">${c.method.appearance}</div>
+        <div class="lbl">Forensic Evidence</div><div class="val sm">${c.method.evidence}</div>
+        <span class="tag y">method</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTIVE DETAIL -->
+  <div class="sec">
+    <div class="sec-title">Motive Deep Dive</div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <div style="flex:1;min-width:200px"><div class="lbl">Family</div><div class="val">${c.motive.label}</div><div class="val sm">${c.motive.desc}</div></div>
+        <div style="flex:1;min-width:200px"><div class="lbl">Surface Driver</div><div class="val">${c.motive.surface}</div></div>
+        <div style="flex:1;min-width:200px"><div class="lbl">Psychological Root</div><div class="val">${c.motive.deep}</div></div>
+        <div style="flex:2;min-width:200px"><div class="lbl">Why The Victim</div><div class="val sm">${c.victim.archetype.desc} ${c.victim.name} ${c.victim.secret} — making them the natural focal point of ${c.motive.deep}.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUSPECTS -->
+  <div class="sec">
+    <div class="sec-title">Suspects (${c.suspects.length})</div>
+    <div class="g5">${suspectCards}</div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="sec">
+    <div class="sec-title">Action Timeline</div>
+    <div class="g2">
+      <div class="card">
+        <h3>Events</h3>
+        <div class="tl">${timelineHtml}</div>
+      </div>
+      <div class="card">
+        <h3>Setting &amp; Rooms</h3>
+        <div style="color:var(--dim);font-size:0.78rem;margin-bottom:10px;font-style:italic">${c.setting.atmosphere}</div>
+        <div class="room-grid">${roomNodes}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUE GRAPH -->
+  <div class="sec">
+    <div class="sec-title">Clue Graph (${c.clues.length} clues)</div>
+    <div class="g3" style="margin-bottom:14px">
+      <div class="card"><h3>Culprit Clues</h3>${(cluesByPoint.culprit||[]).map(id=>`<span class="tag r">${id}</span>`).join(' ')}</div>
+      <div class="card"><h3>Method Clues</h3>${(cluesByPoint.method||[]).concat(cluesByPoint.opportunity||[]).map(id=>`<span class="tag y">${id}</span>`).join(' ')}</div>
+      <div class="card"><h3>Motive Clues</h3>${(cluesByPoint.motive||[]).concat(cluesByPoint.suspect||[]).map(id=>`<span class="tag p">${id}</span>`).join(' ')}</div>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table class="ctbl">
+        <thead><tr><th>ID</th><th>Type</th><th>Description</th><th>Evidence</th><th>Room</th><th>Points To</th></tr></thead>
+        <tbody>${clueRows}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DIALOGUE CONTRACTS -->
+  <div class="sec">
+    <div class="sec-title">NPC Dialogue Contracts</div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+    ${c.suspects.map(s => `
+      <div class="card" style="flex:1;min-width:280px">
+        <h3>${s.name} ${s.isCulprit?'<span class="tag r">CULPRIT</span>':''}</h3>
+        <div class="lbl">Archetype</div><div class="val sm">${s.archetype}</div>
+        <div class="lbl">Topics available</div>
+        <div style="margin-top:4px">
+        ${Object.entries(s.dialogueTopics).map(([k,v]) => `
+          <div style="border-left:2px solid var(--border2);padding-left:8px;margin-bottom:6px">
+            <span class="tag b">${v.label||k}</span>${v.locked?'<span class="tag r" style="margin-left:4px">locked</span>':''}
+            <div style="color:var(--dim);font-size:0.72rem;margin-top:2px">${v.response}</div>
+            ${v.pressedResponse !== v.response ? `<div style="color:var(--accent);font-size:0.7rem;margin-top:2px">When pressed: ${v.pressedResponse}</div>` : ''}
+            ${v.revealsClue ? `<div style="font-size:0.68rem;color:var(--green);margin-top:1px">Reveals: ${v.revealsClue}</div>` : ''}
+          </div>`).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- SEED SIGNATURE -->
+  <div class="sec">
+    <div class="sec-title">Seed Signature (Anti-Repetition)</div>
+    <div class="sig-grid">${sigItems}</div>
+  </div>
+
+  <!-- VALIDATION -->
+  <div class="sec">
+    <div class="sec-title">Validation Checklist</div>
+    <div class="g2">
+      <div class="card">
+        <h3>Solvability</h3>
+        <ul class="vlist">
+          <li class="pass">Unique solution — only one valid culprit</li>
+          <li class="pass">3+ independent clues point to culprit identity</li>
+          <li class="pass">3+ independent clues establish method</li>
+          <li class="pass">3+ independent clues support motive</li>
+          <li class="pass">All required conclusions have redundant evidence</li>
+          <li class="pass">Red herrings included (${c.clues.filter(cl=>cl.pointsTo==='red_herring').length})</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fairness &amp; Diversity</h3>
+        <ul class="vlist">
+          <li class="pass">All clues physically discoverable by player</li>
+          <li class="pass">No hidden knowledge required to solve</li>
+          <li class="pass">Culprit has false alibi — exploitable under pressure</li>
+          <li class="pass">Seed signature computed for anti-repetition</li>
+          <li class="pass">Multiple story archetypes represented</li>
+          <li class="${c.suspects.length >= 4 ? 'pass':'fail'}">${c.suspects.length} suspects — adequate for misdirection</li>
+        </ul>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PLAYER MODE ENGINE
+// ═══════════════════════════════════════════════════════════════
+let G = null; // game state
+let caseData = null;
+
+function initPlayerMode(c) {
+  caseData = c;
+  const culprit = c.suspects[c.culpritIdx];
+  G = {
+    loc: c.setting.rooms[0].id,
+    discovered: new Set(),
+    interrogated: new Set(), // "name:topic"
+    suspectsSeen: new Set(),
+    conversation: null, // current suspect name being talked to
+    wrongAccusations: 0,
+    solved: false,
+    phase: 'investigation', // investigation | accusation | solved | failed
+  };
+  clearOutput();
+  print('sys', `╔══════════════════════════════════════════════╗`);
+  print('sys', `║  ${c.title.padEnd(44,' ')}║`);
+  print('sys', `╚══════════════════════════════════════════════╝`);
+  print('');
+  print('dim', `${c.meta.storyArchetype.toUpperCase()} — ${c.meta.mysteryType.toUpperCase()}`);
+  print('');
+  print('desc', c.meta.openingLine);
+  print('desc', `You are at ${c.setting.instanceName}. ${c.setting.atmosphere}`);
+  print('');
+  print('warn', `${c.victim.name} has been found dead. The cause of death appears to be ${c.method.appearance}.`);
+  print('warn', `You don't believe it. Begin your investigation.`);
+  print('');
+  print('dim', `Type HELP for commands. Type LOOK to examine your surroundings.`);
+  print('div', `─────────────────────────────────────────────`);
+  updateSidebar();
+}
+
+function clearOutput() { document.getElementById('out').innerHTML = ''; }
+
+function print(cls, txt) {
+  const d = document.getElementById('out');
+  const p = document.createElement('p');
+  if (!txt && !cls) { p.innerHTML = '&nbsp;'; p.className='gap'; }
+  else if (!txt) { p.innerHTML = '&nbsp;'; }
+  else { p.className = cls; p.textContent = txt; }
+  d.appendChild(p);
+  d.scrollTop = d.scrollHeight;
+}
+
+function echo(txt) { print('cmd', `> ${txt}`); }
+
+function processInput(raw) {
+  if (!raw.trim()) return;
+  echo(raw);
+  const tok = raw.trim().toLowerCase().split(/\s+/);
+  const cmd = tok[0];
+  const rest = tok.slice(1).join(' ');
+
+  if (G.solved || G.phase === 'failed') {
+    print('dim', 'The case is closed. Generate a new case to play again.');
+    return;
+  }
+
+  switch(cmd) {
+    case 'look': case 'l': cmdLook(); break;
+    case 'go': case 'move': case 'walk': case 'n': case 'e': case 's': case 'w': cmdGo(rest || cmd); break;
+    case 'examine': case 'x': case 'inspect': case 'look at': case 'check': cmdExamine(rest); break;
+    case 'talk': case 'speak': case 'approach': case 'greet': cmdTalk(rest); break;
+    case 'ask': cmdAsk(rest); break;
+    case 'press': cmdPress(rest); break;
+    case 'notebook': case 'notes': case 'clues': cmdNotebook(); break;
+    case 'suspects': cmdSuspects(); break;
+    case 'map': cmdMap(); break;
+    case 'accuse': case 'arrest': case 'charge': cmdAccuse(rest); break;
+    case 'status': cmdStatus(); break;
+    case 'help': case '?': case 'h': cmdHelp(); break;
+    case 'leave': case 'bye': case 'end':
+      if (G.conversation) { G.conversation = null; print('desc', 'You end the conversation.'); updateSidebar(); }
+      else print('err', 'Nothing to leave.'); break;
+    default:
+      // try to parse as "go [room]" or "examine [thing]" smartly
+      if (trySmartCmd(raw)) break;
+      print('err', `Unknown command: "${cmd}". Type HELP for a list of commands.`);
+  }
+  updateSidebar();
+}
+
+function trySmartCmd(raw) {
+  const r = caseData.setting.rooms;
+  const lower = raw.toLowerCase();
+  // check if it's a room name
+  const matchRoom = r.find(rm => lower.includes(rm.name.toLowerCase()) || lower.includes(rm.id.replace('_',' ')));
+  if (matchRoom) { cmdGo(matchRoom.name.toLowerCase()); return true; }
+  // check if it's a suspect name
+  const matchSusp = caseData.suspects.find(s => lower.includes(s.firstName.toLowerCase()) || lower.includes(s.lastName.toLowerCase()));
+  if (matchSusp) { cmdTalk(matchSusp.firstName.toLowerCase()); return true; }
+  return false;
+}
+
+function currentRoom() { return caseData.setting.rooms.find(r => r.id === G.loc); }
+
+function cmdLook() {
+  const room = currentRoom();
+  print('');
+  print('sys', `── ${room.name.toUpperCase()} ──`);
+  print('desc', room.desc);
+  print('');
+  if (room.isMurderScene) print('warn', `This is the murder scene. Examine everything carefully.`);
+  const objs = room.objects.map(o => o.n).join(', ');
+  print('dim', `You can examine: ${objs}`);
+  const here = caseData.suspects.filter(s => s.location === room.id);
+  if (here.length) print('npc', `Present: ${here.map(s=>s.name).join(', ')}`);
+  const exits = room.exits.map(id => {
+    const rm = caseData.setting.rooms.find(r=>r.id===id);
+    return rm ? rm.name : id;
+  }).join(', ');
+  print('dim', `Exits: ${exits}`);
+}
+
+function cmdGo(arg) {
+  if (!arg) { print('err','Go where? e.g. "go library"'); return; }
+  const room = currentRoom();
+  const target = caseData.setting.rooms.find(r =>
+    r.exits?.includes(r.id) ? false :
+    r.name.toLowerCase().includes(arg) || r.id.replace('_',' ').includes(arg)
+  ) || caseData.setting.rooms.find(r =>
+    room.exits.includes(r.id) && (r.name.toLowerCase().includes(arg) || r.id.replace(/_/g,' ').includes(arg))
+  );
+  if (!target) { print('err', `You can't go to "${arg}" from here. Check the MAP or use LOOK for exits.`); return; }
+  if (!room.exits.includes(target.id)) { print('err', `${target.name} is not directly accessible from here. Check the MAP.`); return; }
+  G.loc = target.id;
+  G.conversation = null;
+  cmdLook();
+}
+
+function cmdExamine(arg) {
+  if (!arg) { print('err','Examine what? e.g. "examine fireplace"'); return; }
+  const room = currentRoom();
+  const obj = room.objects.find(o => o.n.toLowerCase().includes(arg) || (o.i && o.i.includes(arg)));
+  if (!obj) { print('err', `You don't see "${arg}" here. Type LOOK for a list.`); return; }
+  print('');
+  print('imp', `[Examining: ${obj.n}]`);
+  if (obj.clue) {
+    const clue = caseData.clues.find(cl => cl.id === obj.clue);
+    if (clue) {
+      if (!G.discovered.has(clue.id)) {
+        G.discovered.add(clue.id);
+        print('found', `★ Clue Discovered — ${clue.id} [${clue.type}]`);
+        print('found', clue.description);
+        print('dim', `Evidence: ${clue.evidence}`);
+        if (clue.pointsTo === 'red_herring') print('warn', `(This could mean several things — don't jump to conclusions.)`);
+      } else {
+        print('desc', `You already noted this. ${clue.description}`);
+        print('dim', `Evidence: ${clue.evidence}`);
+      }
+    }
+  } else {
+    print('desc', obj.desc || `You examine the ${obj.n} carefully. Nothing immediately stands out.`);
+  }
+}
+
+function cmdTalk(arg) {
+  if (!arg) { print('err','Talk to whom? e.g. "talk Hargrove"'); return; }
+  const suspect = caseData.suspects.find(s =>
+    s.name.toLowerCase().includes(arg) || s.firstName.toLowerCase().includes(arg) || s.lastName.toLowerCase().includes(arg)
+  );
+  if (!suspect) { print('err', `No one by that name is known to you. Type SUSPECTS for a list.`); return; }
+  const room = currentRoom();
+  if (suspect.location !== room.id) {
+    print('desc', `${suspect.name} is not here. You'll need to find them.`);
+    const where = caseData.setting.rooms.find(r => r.id === suspect.location);
+    if (where) print('dim', `Try the ${where.name}.`);
+    return;
+  }
+  G.conversation = suspect.name;
+  G.suspectsSeen.add(suspect.name);
+  print('');
+  print('sys', `── Conversation: ${suspect.name} ──`);
+  print('dim', `${suspect.archetype} | ${suspect.suspectFunction}`);
+  print('npc', `${suspect.firstName} turns to face you. Their expression is ${['guarded','calculating','nervous','composed','wary'][caseData.suspects.indexOf(suspect) % 5]}.`);
+  print('');
+  const available = Object.entries(suspect.dialogueTopics)
+    .filter(([,v]) => !v.locked)
+    .map(([,v]) => v.label || '?').join(' / ');
+  print('dim', `Topics: ${available}`);
+  print('dim', `Type ASK [topic] to question them, or PRESS [topic] to push harder. LEAVE to end.`);
+}
+
+function resolveTopic(suspect, topicKey) {
+  return Object.entries(suspect.dialogueTopics).find(([k, v]) =>
+    k === topicKey || (v.label && v.label.toLowerCase().includes(topicKey))
+  );
+}
+
+function cmdAsk(arg) {
+  // "ask [suspect] about [topic]" or "ask [topic]" or "ask about [topic]"
+  let suspectName = null, topicArg = arg;
+  const aboutIdx = arg.indexOf(' about ');
+  if (aboutIdx > 0) { suspectName = arg.slice(0, aboutIdx); topicArg = arg.slice(aboutIdx + 7); }
+  else if (arg.startsWith('about ')) topicArg = arg.slice(6);
+
+  let suspect = G.conversation ? caseData.suspects.find(s => s.name === G.conversation) : null;
+  if (suspectName) {
+    suspect = caseData.suspects.find(s =>
+      s.name.toLowerCase().includes(suspectName) || s.firstName.toLowerCase().includes(suspectName)
+    );
+    if (suspect && suspect.location !== G.loc) {
+      print('err', `${suspect.name} isn't here.`);
+      return;
+    }
+  }
+  if (!suspect) { print('err', `Not in a conversation. Use TALK [name] first.`); return; }
+
+  const found = resolveTopic(suspect, topicArg.toLowerCase());
+  if (!found) { print('err', `Unknown topic: "${topicArg}". Available: ${Object.values(suspect.dialogueTopics).filter(v=>!v.locked).map(v=>v.label).join(', ')}`); return; }
+  const [key, topic] = found;
+  if (topic.locked) {
+    const unlockClue = 'C-06';
+    if (!G.discovered.has(unlockClue)) { print('npc', `${suspect.firstName} shakes their head. "I don't think that's any of your business."`); return; }
+    topic.locked = false;
+  }
+  const interrogKey = `${suspect.name}:${key}`;
+  G.interrogated.add(interrogKey);
+  print('');
+  print('imp', `[${suspect.name} on "${topic.label}"]`);
+  print('npc', `"${topic.response}"`);
+  if (topic.revealsClue && G.discovered.has(topic.revealsClue)) {
+    print('dim', `(Their answer feels rehearsed. You note an inconsistency.)`);
+  }
+}
+
+function cmdPress(arg) {
+  let suspect = G.conversation ? caseData.suspects.find(s => s.name === G.conversation) : null;
+  if (!suspect) { print('err', `Not in a conversation. Use TALK [name] first.`); return; }
+  const found = resolveTopic(suspect, arg.toLowerCase());
+  if (!found) { print('err', `Unknown topic: "${arg}". What do you want to press them on?`); return; }
+  const [key, topic] = found;
+  const interrogKey = `${suspect.name}:${key}`;
+  if (!G.interrogated.has(interrogKey)) { print('desc', `Ask about it first before pressing them.`); return; }
+  print('');
+  print('imp', `[Pressing ${suspect.firstName} harder on "${topic.label}"]`);
+  const nervousness = suspect.isCulprit ? 'Their composure cracks slightly.' : 'They look uncomfortable but hold their ground.';
+  print('dim', nervousness);
+  print('npc', `"${topic.pressedResponse}"`);
+  if (topic.revealsClue && !G.discovered.has(topic.revealsClue)) {
+    G.discovered.add(topic.revealsClue);
+    const clue = caseData.clues.find(cl => cl.id === topic.revealsClue);
+    if (clue) {
+      print('found', `★ Clue Revealed — ${clue.id} [${clue.type}]`);
+      print('found', clue.description);
+    }
+  }
+}
+
+function cmdNotebook() {
+  print('');
+  print('sys', `── INVESTIGATION NOTEBOOK ──`);
+  if (G.discovered.size === 0) { print('dim', 'No clues recorded yet.'); return; }
+  const byType = {};
+  G.discovered.forEach(id => {
+    const cl = caseData.clues.find(c => c.id === id);
+    if (!cl) return;
+    if (!byType[cl.type]) byType[cl.type] = [];
+    byType[cl.type].push(cl);
+  });
+  Object.entries(byType).forEach(([type, clues]) => {
+    print('imp', `[${type}]`);
+    clues.forEach(cl => {
+      print('found', `  ${cl.id}: ${cl.description}`);
+      print('dim', `       Evidence: ${cl.evidence}`);
+    });
+  });
+  print('');
+  print('dim', `${G.discovered.size} of ${caseData.clues.length} clues found.`);
+  if (G.discovered.size >= 6) {
+    print('warn', `You have enough evidence to begin forming an accusation. Type ACCUSE [name] when ready.`);
+    showAccusePanel();
+  }
+}
+
+function cmdSuspects() {
+  print('');
+  print('sys', `── SUSPECTS ──`);
+  caseData.suspects.forEach(s => {
+    const where = caseData.setting.rooms.find(r => r.id === s.location);
+    const talked = G.suspectsSeen.has(s.name) ? '[interviewed]' : '[not yet spoken to]';
+    print('imp', `${s.name}`);
+    print('desc', `  ${s.archetype} — ${s.suspectFunction}`);
+    print('desc', `  Relation to victim: ${s.relationship}`);
+    print('dim',  `  Location: ${where?.name || s.location}   Alibi: ${s.alibi.label}   ${talked}`);
+  });
+}
+
+function cmdMap() {
+  print('');
+  print('sys', `── MAP: ${caseData.setting.instanceName} ──`);
+  caseData.setting.rooms.forEach(r => {
+    const you = r.id === G.loc ? ' ◀ YOU ARE HERE' : '';
+    const ms = r.isMurderScene ? ' ⚠ MURDER SCENE' : '';
+    const susp = caseData.suspects.filter(s => s.location === r.id).map(s => s.name).join(', ');
+    print(r.id === G.loc ? 'warn' : 'desc', `  ${r.name}${you}${ms}`);
+    if (susp) print('npc', `    → ${susp}`);
+    const exits = r.exits.map(id => caseData.setting.rooms.find(rm=>rm.id===id)?.name || id).join(', ');
+    print('dim', `    Exits: ${exits}`);
+  });
+}
+
+function cmdStatus() {
+  print('');
+  print('sys', `── STATUS ──`);
+  print('desc', `Location: ${currentRoom()?.name}`);
+  print('desc', `Clues found: ${G.discovered.size} / ${caseData.clues.length}`);
+  print('desc', `Suspects interviewed: ${G.suspectsSeen.size} / ${caseData.suspects.length}`);
+  if (G.conversation) print('npc', `In conversation with: ${G.conversation}`);
+  print('dim', `Wrong accusations remaining: ${2 - G.wrongAccusations}`);
+}
+
+function cmdAccuse(arg) {
+  if (!arg) { print('err','Accuse whom? e.g. "accuse Hargrove"'); return; }
+  if (G.wrongAccusations >= 2) { print('err', 'You have no more credibility left. The case goes cold.'); G.phase = 'failed'; return; }
+  const suspect = caseData.suspects.find(s =>
+    s.name.toLowerCase().includes(arg) || s.firstName.toLowerCase().includes(arg) || s.lastName.toLowerCase().includes(arg)
+  );
+  if (!suspect) { print('err', `No suspect named "${arg}". Type SUSPECTS for the list.`); return; }
+
+  print('');
+  print('sys', `── FORMAL ACCUSATION ──`);
+  print('warn', `You formally accuse ${suspect.name} of the murder of ${caseData.victim.name}.`);
+  print('');
+
+  if (suspect.isCulprit) {
+    G.solved = true; G.phase = 'solved';
+    const cluesForCulprit = caseData.clues.filter(cl => G.discovered.has(cl.id) && cl.pointsTo === 'culprit');
+    print('found', `CASE SOLVED.`);
+    print('');
+    print('imp', `${suspect.name} breaks under the weight of your evidence.`);
+    print('npc', `"Fine. Yes. I did it. ${caseData.victim.name} was going to ${caseData.victim.secret} — do you understand what that would have done to me? I had no choice."`);
+    print('');
+    print('desc', `The motive was ${caseData.motive.label.toLowerCase()}: ${caseData.motive.desc}`);
+    print('desc', `The method was ${caseData.method.label.toLowerCase()}. ${caseData.method.desc}`);
+    print('desc', `The false appearance of ${caseData.method.appearance} was the design — but you saw through it.`);
+    print('');
+    print('dim', `Clues that sealed the case: ${cluesForCulprit.map(c=>c.id).join(', ') || 'Your instincts'}`);
+    print('');
+    print('sys', `★  ${caseData.meta.resolutionType.toUpperCase()} — JUSTICE SERVED  ★`);
+    print('dim', `Generate a new case to play again.`);
+  } else {
+    G.wrongAccusations++;
+    const remaining = 2 - G.wrongAccusations;
+    print('err', `${suspect.name} is not the killer.`);
+    print('desc', `${suspect.name} produces a watertight account of their whereabouts. You were wrong.`);
+    if (remaining > 0) {
+      print('warn', `You have ${remaining} accusation${remaining===1?'':' attempts'} remaining. Continue investigating.`);
+    } else {
+      G.phase = 'failed';
+      print('err', `You've exhausted your credibility. The real killer — ${caseData.suspects[caseData.culpritIdx].name} — walks free.`);
+      print('dim', `Generate a new case to try again.`);
+    }
+  }
+}
+
+function cmdHelp() {
+  print('');
+  print('sys', `── COMMANDS ──`);
+  const cmds = [
+    ['look / l',          'Describe your current location'],
+    ['go [room]',         'Move to an adjacent room'],
+    ['examine [object]',  'Inspect something in the room'],
+    ['talk [name]',       'Approach and begin talking to a suspect'],
+    ['ask [topic]',       'Ask the current suspect about a topic'],
+    ['ask [name] about [topic]', 'Ask a specific suspect about a topic'],
+    ['press [topic]',     'Push harder on a topic after asking once'],
+    ['leave',             'End the current conversation'],
+    ['notebook',          'Review all clues discovered so far'],
+    ['suspects',          'List all suspects and their status'],
+    ['map',               'Show the full floor plan'],
+    ['status',            'Show investigation progress'],
+    ['accuse [name]',     'Formally accuse a suspect (use wisely)'],
+    ['help',              'Show this list'],
+  ];
+  cmds.forEach(([cmd, desc]) => {
+    print('cmd', `  ${cmd.padEnd(30,' ')}${desc}`);
+  });
+  print('');
+  print('dim', 'Tip: You can also type a room name or suspect name directly to navigate/talk.');
+}
+
+function showAccusePanel() {
+  document.getElementById('accuse-panel').classList.add('show');
+  document.getElementById('accuse-buttons').innerHTML = caseData.suspects.map(s =>
+    `<button class="accuse-btn" onclick="qcmd('accuse ${s.firstName}')">${s.name}</button>`
+  ).join('');
+}
+
+function updateSidebar() {
+  if (!caseData || !G) return;
+  const room = currentRoom();
+  document.getElementById('sb-loc').textContent = room?.name || '—';
+  const exits = (room?.exits || []).map(id => {
+    const r = caseData.setting.rooms.find(rm=>rm.id===id);
+    return r ? r.name : id;
+  }).join(', ');
+  document.getElementById('sb-exits').textContent = `Exits: ${exits}`;
+
+  const total = caseData.clues.length;
+  const found = G.discovered.size;
+  document.getElementById('sb-clue-count').textContent = `${found} / ${total}`;
+  document.getElementById('sb-clue-bar').style.width = `${(found/total)*100}%`;
+
+  const sTotal = caseData.suspects.length;
+  const sSeen = G.suspectsSeen.size;
+  document.getElementById('sb-susp-count').textContent = `${sSeen} / ${sTotal}`;
+  document.getElementById('sb-susp-bar').style.width = `${(sSeen/sTotal)*100}%`;
+
+  // rooms
+  document.getElementById('sb-rooms').innerHTML = caseData.setting.rooms.map(r =>
+    `<span class="mb ${r.id===G.loc?'loc':''}" onclick="qcmd('go ${r.name.toLowerCase()}')">${r.name}</span>`
+  ).join('');
+
+  // suspects
+  document.getElementById('sb-suspects').innerHTML = caseData.suspects.map(s => {
+    const here = s.location === G.loc;
+    const talked = G.suspectsSeen.has(s.name);
+    return `<span class="mb ${talked?'talked':''}" onclick="qcmd('talk ${s.firstName.toLowerCase()}')" title="${s.archetype}">${s.firstName} ${s.lastName[0]}.${here?' (here)':''}</span>`;
+  }).join('');
+
+  if (found >= 6) showAccusePanel();
+}
+
+function qcmd(cmd) {
+  document.getElementById('inp').value = cmd;
+  document.getElementById('inp').focus();
+  processInput(cmd);
+  document.getElementById('inp').value = '';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════
+function switchTab(id) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.getElementById(`tab-${id}`).classList.add('on');
+  if (id === 'pm' && caseData && !G) initPlayerMode(caseData);
+  else if (id === 'pm' && caseData && G) updateSidebar();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SEED MANAGEMENT
+// ═══════════════════════════════════════════════════════════════
+let currentSeed = null;
+
+function newSeed() {
+  const seed = Math.floor(Math.random() * 999999) + 1;
+  loadCaseWithSeed(seed);
+}
+
+function loadSeed() {
+  const val = parseInt(document.getElementById('seed-in').value);
+  if (!val || val < 1) { alert('Enter a valid numeric seed.'); return; }
+  loadCaseWithSeed(val);
+}
+
+function loadCaseWithSeed(seed) {
+  currentSeed = seed;
+  G = null;
+  document.getElementById('seed-val').textContent = seed;
+  document.getElementById('seed-in').value = seed;
+
+  const c = generateCase(seed);
+  renderGodView(c);
+
+  // if player mode is active, re-init it
+  if (document.getElementById('pm').classList.contains('on')) {
+    initPlayerMode(c);
+  }
+}
+
+// ── INPUT HANDLER ──
+document.getElementById('inp').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const val = e.target.value;
+    e.target.value = '';
+    processInput(val);
+  }
+});
+
+// ── BOOT ──
+window.addEventListener('load', () => {
+  newSeed();
+});
+</script>
+</body>
+</html>

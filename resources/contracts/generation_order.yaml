@@ -1,0 +1,88 @@
+version: 1
+description: Ordered generation stages for a playable mystery case.
+stages:
+  - id: init-workspace
+    title: Initialize workspace
+    inputs:
+      - resources/templates/seed_input_template.yaml
+      - resources/templates/case_manifest_template.yaml
+      - resources/templates/constraint_bundle_template.yaml
+    outputs:
+      - case manifest
+      - constraint bundle
+      - directory structure
+    depends_on: []
+  - id: truth-core
+    title: Generate truth core
+    inputs:
+      - resources/templates/case_bible_template.yaml
+      - resources/templates/victim_dossier_template.md
+      - resources/templates/suspect_dossier_template.md
+    outputs:
+      - case bible
+      - victim dossier
+      - suspect dossiers
+    depends_on:
+      - init-workspace
+  - id: topology
+    title: Build world and access topology
+    inputs:
+      - resources/templates/location_room_template.md
+      - resources/templates/room_graph_template.yaml
+    outputs:
+      - room files
+      - room graph
+    depends_on:
+      - truth-core
+  - id: evidence-network
+    title: Build clue and progression network
+    inputs:
+      - resources/templates/clue_graph_template.yaml
+      - resources/templates/lead_ledger_template.yaml
+      - resources/templates/reveal_ledger_template.yaml
+      - resources/templates/suspicion_ledger_template.yaml
+    outputs:
+      - clue graph
+      - progression ledgers
+    depends_on:
+      - truth-core
+      - topology
+  - id: interrogation
+    title: Build interrogation content
+    inputs:
+      - resources/templates/interrogation_sheet_template.md
+    outputs:
+      - interrogation sheets
+    depends_on:
+      - truth-core
+      - evidence-network
+  - id: scenes
+    title: Draft scene sequence
+    inputs:
+      - resources/templates/scene_template.md
+    outputs:
+      - scene files
+      - scene index
+    depends_on:
+      - topology
+      - evidence-network
+      - interrogation
+  - id: resolution
+    title: Define accusation and ending
+    inputs:
+      - resources/templates/case_output_template.yaml
+    outputs:
+      - accusation file
+      - output bundle
+    depends_on:
+      - scenes
+  - id: finalize
+    title: Final validation and manifest closure
+    inputs:
+      - resources/contracts/validation_gates.yaml
+      - resources/checklists/validation_checklist.md
+    outputs:
+      - completed manifest
+      - generation run log
+    depends_on:
+      - resolution

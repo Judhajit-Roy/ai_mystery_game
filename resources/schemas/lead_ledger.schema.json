@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lead Ledger",
+  "type": "object",
+  "required": ["lead_ledger"],
+  "properties": {
+    "lead_ledger": {
+      "type": "object",
+      "required": ["case_id", "leads"],
+      "properties": {
+        "case_id": { "type": "string" },
+        "leads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "state", "source_type", "source_id"]
+          }
+        }
+      }
+    }
+  }
+}

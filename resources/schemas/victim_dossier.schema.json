@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Victim Dossier",
+  "type": "object",
+  "required": ["id", "name", "victim_archetype", "public_mask", "private_pressures", "recent_disruptive_action"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "victim_archetype": { "type": "string" },
+    "public_mask": { "type": "object" },
+    "private_pressures": { "type": "object" },
+    "recent_disruptive_action": { "type": "string" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Suspect Dossier",
+  "type": "object",
+  "required": ["id", "name", "case_function", "surface_motive", "deep_motive", "alibi_type"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "case_function": { "type": "string" },
+    "surface_motive": { "type": "string" },
+    "deep_motive": { "type": "string" },
+    "alibi_type": { "type": "string" },
+    "psychology": { "type": "object" },
+    "secrets": { "type": "object" }
+  }
+}

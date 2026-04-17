@@ -1,0 +1,13 @@
+lead_ledger:
+  case_id: ""
+  leads:
+    - id: ""
+      title: ""
+      state: active
+      source_type: room
+      source_id: ""
+      points_to:
+        - ""
+      prerequisites: []
+      closes_when: []
+      notes: ""

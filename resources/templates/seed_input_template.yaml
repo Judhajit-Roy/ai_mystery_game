@@ -1,0 +1,12 @@
+seed_input:
+  case_id: ""
+  title: ""
+  requested_tone: ""
+  target_difficulty: medium
+  target_length: medium
+  setting_preferences: []
+  story_archetype_preferences: []
+  mystery_type_preferences: []
+  fixed_constraints: []
+  excluded_tags: []
+  notes: ""

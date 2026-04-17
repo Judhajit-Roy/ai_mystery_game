@@ -1,0 +1,18 @@
+seed_input:
+  case_id: glasshouse-gala
+  title: Glasshouse Gala
+  requested_tone: elegant institutional pressure
+  target_difficulty: medium
+  target_length: short
+  setting_preferences:
+    - cultural
+    - conservatory
+  story_archetype_preferences:
+    - institutional
+  mystery_type_preferences:
+    - whodunit
+  fixed_constraints:
+    - false appearance should look like an accident
+  excluded_tags:
+    - body-double
+  notes: Compact sample case for repository reference.

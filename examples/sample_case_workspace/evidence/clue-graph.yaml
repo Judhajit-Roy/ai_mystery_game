@@ -1,0 +1,17 @@
+required_conclusions:
+  - id: staged-death
+    supported_by: [clue-01, clue-03, interview-03]
+  - id: culprit-had-motive
+    supported_by: [clue-02, interview-01, scene-03]
+  - id: julian-is-not-the-killer
+    supported_by: [clue-03, scene-02, interview-02]
+clues:
+  - id: clue-01
+    type: forensic
+    location: room-02
+  - id: clue-02
+    type: document
+    location: room-03
+  - id: clue-03
+    type: mechanical-log
+    location: room-04

@@ -1,0 +1,39 @@
+version: 1
+description: Validation gates that must pass during staged generation.
+gates:
+  - id: truth-coherence
+    stage: truth-core
+    checks:
+      - culprit, motive, method, and opportunity are mutually compatible
+      - timeline has no impossible movements or contradictory access states
+      - victim trigger action plausibly activates the chosen motive
+  - id: room-topology
+    stage: topology
+    checks:
+      - every authored room exists in the room graph
+      - access restrictions are consistent across room files and graph edges
+      - clue locations are physically reachable
+  - id: clue-fairness
+    stage: evidence-network
+    checks:
+      - each required conclusion has at least three independent clues
+      - no critical conclusion depends on a single missable interaction
+      - red herrings can be cleared through evidence or reveal state
+  - id: interrogation-fairness
+    stage: interrogation
+    checks:
+      - topic states match suspect knowledge and psychology
+      - evidence confrontations unlock truth without rewriting truth
+      - innocent suspects retain plausible non-murder secrets
+  - id: scene-progression
+    stage: scenes
+    checks:
+      - scene exits produce at least one meaningful downstream action
+      - reveal-producing scenes update the reveal ledger
+      - lead starvation does not occur after any mandatory scene
+  - id: final-case
+    stage: finalize
+    checks:
+      - manifest marks every required asset present
+      - output bundle matches the final case bible
+      - seed signature and run log are recorded

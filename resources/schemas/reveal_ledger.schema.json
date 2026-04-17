@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reveal Ledger",
+  "type": "object",
+  "required": ["reveal_ledger"],
+  "properties": {
+    "reveal_ledger": {
+      "type": "object",
+      "required": ["case_id", "reveals"],
+      "properties": {
+        "case_id": { "type": "string" },
+        "reveals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "type", "trigger", "facts_exposed"]
+          }
+        }
+      }
+    }
+  }
+}

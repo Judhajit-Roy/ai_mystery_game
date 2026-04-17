@@ -1,0 +1,13 @@
+room_graph:
+  case_id: ""
+  rooms:
+    - id: ""
+      name: ""
+      access_state: public
+      tags: []
+  connections:
+    - from: ""
+      to: ""
+      path_type: door
+      condition: open
+      notes: ""

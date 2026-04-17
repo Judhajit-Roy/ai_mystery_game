@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene",
+  "type": "object",
+  "required": ["id", "title", "scene_role", "entry_conditions", "mandatory_outputs", "exit_states"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "scene_role": { "type": "string" },
+    "entry_conditions": { "type": "array", "items": { "type": "string" } },
+    "mandatory_outputs": { "type": "array", "items": { "type": "string" } },
+    "exit_states": { "type": "array", "items": { "type": "string" } }
+  }
+}

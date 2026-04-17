@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Room",
+  "type": "object",
+  "required": ["id", "name", "access_state", "room_function"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "access_state": { "type": "string" },
+    "room_function": { "type": "string" },
+    "critical_clues_here": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

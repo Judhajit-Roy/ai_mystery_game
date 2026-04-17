@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Case Bible",
+  "type": "object",
+  "required": ["ground_truth", "action_timeline", "epistemic_model", "presentation"],
+  "properties": {
+    "ground_truth": {
+      "type": "object",
+      "required": ["victim_id", "culprit_id", "surface_motive", "deep_motive", "method_family", "delivery_vector", "false_appearance"]
+    },
+    "action_timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "actor", "action"]
+      }
+    },
+    "epistemic_model": {
+      "type": "object"
+    },
+    "presentation": {
+      "type": "object",
+      "required": ["opening", "resolution_type"]
+    }
+  }
+}

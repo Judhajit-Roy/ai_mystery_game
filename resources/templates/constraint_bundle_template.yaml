@@ -1,0 +1,18 @@
+constraint_bundle:
+  case_id: ""
+  locked:
+    setting: ""
+    story_archetype: ""
+    mystery_type: ""
+    opening: ""
+    victim_archetype: ""
+    method_family: ""
+    delivery_vector: ""
+    deep_motive: ""
+    culprit_id: ""
+  adjustable:
+    suspect_count: 0
+    room_count: 0
+    disruption_budget: 0
+    puzzle_budget: 0
+  notes: ""
