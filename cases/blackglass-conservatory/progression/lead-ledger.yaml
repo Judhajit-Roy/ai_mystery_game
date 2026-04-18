@@ -1,0 +1,30 @@
+lead_ledger:
+  case_id: blackglass-conservatory
+  leads:
+    - id: L1
+      title: Prove the death was not a heart failure
+      state: active
+      source_type: scene
+      source_id: SC-02
+      points_to: [C-01, C-03]
+      prerequisites: []
+      closes_when: [R1]
+      notes: body and valve should combine early
+    - id: L2
+      title: Learn who could run the misting system unseen
+      state: active
+      source_type: room
+      source_id: furnace_walk
+      points_to: [C-04, C-11]
+      prerequisites: []
+      closes_when: [R2]
+      notes: route logic lead
+    - id: L3
+      title: Open the warm-wall safe
+      state: latent
+      source_type: room
+      source_id: curator_office
+      points_to: [C-14]
+      prerequisites: [C-07]
+      closes_when: [R3]
+      notes: final motive lock

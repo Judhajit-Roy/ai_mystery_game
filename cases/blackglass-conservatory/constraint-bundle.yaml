@@ -1,0 +1,18 @@
+constraint_bundle:
+  case_id: blackglass-conservatory
+  locked:
+    setting: blackglass conservatory estate
+    story_archetype: gothic institutional mystery
+    mystery_type: whodunit
+    opening: social arrival
+    victim_archetype: fraud architect
+    method_family: poison-inhaled
+    delivery_vector: misting-system aerosol
+    deep_motive: fear
+    culprit_id: suspect-01
+  adjustable:
+    suspect_count: 5
+    room_count: 7
+    disruption_budget: 1
+    puzzle_budget: 1
+  notes: Preserve the false medical explanation until the body and valve clues collapse it.

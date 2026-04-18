@@ -1,0 +1,33 @@
+nodes:
+  - id: N-01
+    description: Establish that Lenora did not die naturally
+    type: primary
+    clues: [C-01, C-03, C-05]
+    parent_ids: []
+  - id: N-02
+    description: Establish the delivery vector through the misting system
+    type: primary
+    clues: [C-03, C-04, C-11]
+    parent_ids: [N-01]
+  - id: N-03
+    description: Place Mara Vale on the route at the right time
+    type: primary
+    clues: [C-02, C-06, C-10]
+    parent_ids: [N-02]
+  - id: N-04
+    description: Prove Lenora intended to destroy Mara
+    type: primary
+    clues: [C-07, C-08, C-14]
+    parent_ids: []
+  - id: N-05
+    description: Clear Gideon and Elio as false leads
+    type: secondary
+    clues: [C-12, C-13, C-04]
+    parent_ids: [N-03]
+edges:
+  - from: N-01
+    to: N-02
+  - from: N-02
+    to: N-03
+  - from: N-04
+    to: N-03

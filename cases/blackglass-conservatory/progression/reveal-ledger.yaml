@@ -1,0 +1,39 @@
+reveal_ledger:
+  case_id: blackglass-conservatory
+  reveals:
+    - id: R1
+      title: The death was staged as a medical collapse
+      type: reversal
+      trigger:
+        source_type: clue
+        source_id: C-01
+      facts_exposed:
+        - Lenora did not simply fail under stress
+      leads_created: [L2]
+      leads_closed: []
+      suspicion_effects: [raise-means-suspects]
+      notes: first major correction
+    - id: R2
+      title: The service route made the murder possible
+      type: recontextualization
+      trigger:
+        source_type: clue
+        source_id: C-11
+      facts_exposed:
+        - access and timing matter more than public motive
+      leads_created: [L3]
+      leads_closed: [L2]
+      suspicion_effects: [raise-mara]
+      notes: route beats rhetoric
+    - id: R3
+      title: Lenora intended to sacrifice Mara
+      type: confirmation
+      trigger:
+        source_type: clue
+        source_id: C-14
+      facts_exposed:
+        - Mara's motive was survival under coercion
+      leads_created: []
+      leads_closed: [L3]
+      suspicion_effects: [lock-culprit]
+      notes: final motive reveal

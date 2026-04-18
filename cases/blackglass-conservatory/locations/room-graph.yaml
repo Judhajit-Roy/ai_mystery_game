@@ -1,0 +1,72 @@
+room_graph:
+  case_id: blackglass-conservatory
+  rooms:
+    - id: foyer
+      name: Winter Foyer
+      access_state: public
+      tags: [anchor, social]
+    - id: palm_gallery
+      name: Palm Gallery
+      access_state: public
+      tags: [pressure, gathering]
+    - id: nocturne_house
+      name: Nocturne House
+      access_state: restricted
+      tags: [body-site, mist]
+    - id: curator_office
+      name: Curator Office
+      access_state: restricted
+      tags: [records, safe]
+    - id: propagation_lab
+      name: Propagation Lab
+      access_state: staff
+      tags: [method, lab]
+    - id: furnace_walk
+      name: Furnace Walk
+      access_state: staff
+      tags: [route, maintenance]
+    - id: memorial_chapel
+      name: Memorial Chapel
+      access_state: public
+      tags: [witness, mourning]
+  connections:
+    - from: foyer
+      to: palm_gallery
+      path_type: archway
+      condition: open
+      notes: guest route
+    - from: foyer
+      to: memorial_chapel
+      path_type: side-door
+      condition: open
+      notes: memorial overflow
+    - from: palm_gallery
+      to: nocturne_house
+      path_type: glass-door
+      condition: staff-or-guided
+      notes: donor route
+    - from: palm_gallery
+      to: curator_office
+      path_type: corridor
+      condition: escorted
+      notes: staff only during gala
+    - from: palm_gallery
+      to: propagation_lab
+      path_type: service-door
+      condition: staff
+      notes: hidden behind display wall
+    - from: propagation_lab
+      to: furnace_walk
+      path_type: maintenance-pass
+      condition: staff
+      notes: direct mechanical route
+    - from: furnace_walk
+      to: nocturne_house
+      path_type: catwalk hatch
+      condition: staff
+      notes: unseen entry
+    - from: furnace_walk
+      to: memorial_chapel
+      path_type: boiler stair
+      condition: open
+      notes: rough stone exit

@@ -1,0 +1,25 @@
+case_manifest:
+  case_id: blackglass-conservatory
+  title: The Blackglass Conservatory Affair
+  status: authored-draft
+  locked_constraints_file: constraint-bundle.yaml
+  seed_input_file: seed-input.yaml
+  files:
+    case_bible: complete
+    victim_dossier: complete
+    suspect_dossiers: complete
+    room_files: complete
+    room_graph: complete
+    clue_graph: complete
+    interrogation_sheets: complete
+    scene_files: complete
+    progression_ledgers: complete
+    accusation_file: complete
+    output_bundle: complete
+  validation:
+    truth_coherence: pass
+    room_topology: pass
+    clue_fairness: pass
+    interrogation_fairness: pass
+    scene_progression: pass
+    final_case: draft

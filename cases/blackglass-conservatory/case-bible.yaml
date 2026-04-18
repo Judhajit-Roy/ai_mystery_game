@@ -1,0 +1,115 @@
+case_id: blackglass-conservatory
+seed_signature:
+  setting_category: cultural-estate
+  setting_id: blackglass
+  mystery_type: whodunit
+  story_archetype: gothic-institutional
+  opening_type: social-arrival
+  method_family: poison-inhaled
+  delivery_vector: misting-system aerosol
+  motive_family: protection
+  victim_archetype: fraud-architect
+  culprit_surface_role: head-curator
+  primary_red_herring_role: beneficiary
+  disruption_type: missing-ledger
+  resolution_type: drawing-room-accusation
+setting:
+  id: blackglass
+  name: Blackglass Conservatory
+  category: cultural-estate
+  description: Restored greenhouse complex and attached memorial chapel
+  room_graph:
+    - foyer -> palm_gallery, memorial_chapel
+    - palm_gallery -> foyer, nocturne_house, curator_office, propagation_lab
+    - nocturne_house -> palm_gallery, furnace_walk
+    - curator_office -> palm_gallery, memorial_chapel
+    - propagation_lab -> palm_gallery, furnace_walk
+    - furnace_walk -> propagation_lab, nocturne_house, memorial_chapel
+    - memorial_chapel -> foyer, curator_office, furnace_walk
+victim:
+  name: Lenora Ashdown
+  archetype: fraud architect
+  public_mask: visionary patron and rescuer of Blackglass
+  private_pressure:
+    - donor debt
+    - forged provenance records
+    - staff loyalty maintained through coercion
+  secrets:
+    - prepared to scapegoat Mara Vale for collection fraud
+    - planned a property sale that would displace staff families
+  recent_actions:
+    - humiliated Mara before the gala
+    - moved the blackmail ledger into the warm-wall safe
+motive:
+  surface: career protection
+  deep: terror at being destroyed and abandoned as Lenora's fall person
+  emotional_drivers:
+    - fear
+    - humiliation
+    - protective rage
+  evidence_trail:
+    - dismissal letter
+    - overheard threat
+    - safe ledger
+method:
+  family: poison-inhaled
+  delivery_vector: misting-system aerosol
+  false_appearance: heart failure
+  forensic_signature:
+    - black orchid dust in airway tissue
+    - tampered humidifier valve
+    - condensed particulate along nozzle seam
+  required_knowledge:
+    - greenhouse cycle timing
+    - orchid dust handling
+  collateral_implication:
+    - risked exposing senior staff route access
+timeline:
+  - time: "19:10"
+    actor: Lenora Ashdown
+    action: threatens Mara with dismissal and criminal blame
+    notes: curator office
+  - time: "19:30"
+    actor: Mara Vale
+    action: primes Nocturne House misting cycle
+    notes: service route
+  - time: "19:42"
+    actor: Lenora Ashdown
+    action: enters Nocturne House alone
+    notes: donor route inspection
+  - time: "19:45"
+    actor: Mara Vale
+    action: triggers the timed mist
+    notes: staged collapse follows
+alibis:
+  - npc: Mara Vale
+    window: "19:40-19:48"
+    type: partial
+    statement: claims to be greeting donors in Palm Gallery
+  - npc: Gideon Ashdown
+    window: "19:40-19:48"
+    type: dependent
+    statement: says Tomas saw him in the chapel
+  - npc: Dr. Elio Serrin
+    window: "19:40-19:48"
+    type: partial
+    statement: claims to be in propagation lab calibrating vents
+  - npc: Inez Rourke
+    window: "19:40-19:48"
+    type: false
+    statement: lies to cover hidden restoration records
+  - npc: Tomas Varga
+    window: "19:40-19:48"
+    type: partial
+    statement: omits seeing Mara leave the furnace walk
+resolution:
+  type: drawing-room accusation
+  summary: accuse Mara in Palm Gallery after reopening the movement route and safe ledger
+  proofs_required:
+    - method
+    - route
+    - motive
+validation:
+  solvable: true
+  fairness: true
+  unique_solution: true

@@ -1,0 +1,33 @@
+suspicion_ledger:
+  case_id: blackglass-conservatory
+  suspects:
+    - suspect_id: suspect-01
+      starting_heat: 1
+      current_heat: 4
+      pressure_sources: [C-06, C-10, C-14]
+      exculpating_sources: []
+      notes: begins plausible, ends unavoidable
+    - suspect_id: suspect-02
+      starting_heat: 3
+      current_heat: 1
+      pressure_sources: [C-12]
+      exculpating_sources: [C-04, C-11]
+      notes: emotional motive too loud, route too weak
+    - suspect_id: suspect-03
+      starting_heat: 2
+      current_heat: 1
+      pressure_sources: [C-13]
+      exculpating_sources: [C-05]
+      notes: knows the method but not the route
+    - suspect_id: suspect-04
+      starting_heat: 1
+      current_heat: 1
+      pressure_sources: [false alibi]
+      exculpating_sources: [C-11]
+      notes: liar without killer coherence
+    - suspect_id: suspect-05
+      starting_heat: 1
+      current_heat: 2
+      pressure_sources: [withheld testimony]
+      exculpating_sources: [C-08]
+      notes: morally implicated, not homicidal

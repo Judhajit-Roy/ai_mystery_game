@@ -1,0 +1,22 @@
+seed_input:
+  case_id: blackglass-conservatory
+  title: The Blackglass Conservatory Affair
+  requested_tone: gothic, intimate, socially poisonous
+  target_difficulty: medium
+  target_length: medium
+  setting_preferences:
+    - conservatory
+    - estate
+  story_archetype_preferences:
+    - gothic
+    - institutional
+  mystery_type_preferences:
+    - whodunit
+    - whydunit
+  fixed_constraints:
+    - the death should first read as heart failure or respiratory collapse
+    - the method must be inseparable from the greenhouse systems
+  excluded_tags:
+    - body-double
+    - courtroom-ending
+  notes: Prioritise emotional leverage and authored dialogue depth.
